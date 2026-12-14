@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jelajah Atmosfer - Geografi Kelas X</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Pengaturan Dasar & Tema Galaksi Mobile-First (Max-Width 430px) */
+        :root {
+            --bg-space-dark: #070b19;
+            --bg-navy-deep: #0f172a;
+            --accent-purple: #7c3aed;
+            --accent-cyan: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #050816 65%, #02040a 100%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Bingkai Layar Smartphone Vertikal (Max-Width 430px) */
+        #phone-viewport {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            max-width: 430px;
+            background: radial-gradient(circle at 50% 15%, #231955 0%, #0f172a 55%, #070b19 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 65px -12px rgba(124, 58, 237, 0.45), 0 0 0 1px rgba(167, 139, 250, 0.2);
+        }
+
+        @media (min-width: 450px) {
+            #phone-viewport {
+                height: 94vh;
+                max-height: 860px;
+                border-radius: 36px;
+                border: 4px solid #1e293b;
+            }
+        }
+
+        /* Latar Belakang Bintang Galaksi */
+        .stars-bg {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 80px, #cbd5e1, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 140px, #a5b4fc, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 250px 60px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 310px 210px, #38bdf8, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 60px 320px, #e0e7ff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 290px 410px, #c084fc, rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 140px 510px, #ffffff, rgba(0,0,0,0));
+            background-size: 360px 580px;
+            animation: twinkle 8s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.45; }
+            100% { opacity: 0.95; }
+        }
+
+        /* Animasi Melayang Astronot NASA */
+        @keyframes floatAstronaut {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+
+        .astronaut-float {
+            animation: floatAstronaut 3.6s ease-in-out infinite;
+        }
+
+        .atmosphere-arc {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .atmosphere-arc:hover, .atmosphere-arc.active-arc {
+            filter: brightness(1.25) drop-shadow(0 0 10px rgba(255, 255, 255, 0.65));
+        }
+
+        /* Kontainer Slide Horizontal (6 Slide = 600%) */
+        #slides-track {
+            display: flex;
+            width: 600%;
+            height: 100%;
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .slide-page {
+            width: 16.666667%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 16px 16px 86px 16px;
+            scroll-behavior: smooth;
+        }
+
+        .slide-page::-webkit-scrollbar {
+            width: 4px;
+        }
+        .slide-page::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+        }
+        .slide-page::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.5);
+            border-radius: 99px;
+        }
+
+        /* Kartu Glassmorphism */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 22px;
+        }
+
+        .glass-card-purple {
+            background: linear-gradient(145deg, rgba(49, 16, 102, 0.68), rgba(15, 23, 42, 0.88));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(167, 139, 250, 0.32);
+            border-radius: 22px;
+        }
+
+        /* Tombol Utama Galaksi */
+        .btn-galaxy {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            box-shadow: 0 8px 20px -4px rgba(139, 92, 246, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .btn-galaxy:active {
+            transform: scale(0.96);
+        }
+
+        /* Keyframes Animasi Fenomena Atmosfer */
+        @keyframes sunRayPulse {
+            0%, 100% { opacity: 0.72; }
+            50% { opacity: 1; }
+        }
+        .sun-ray {
+            animation: sunRayPulse 2.4s infinite ease-in-out;
+        }
+
+        @keyframes rainFall {
+            0% { transform: translateY(-6px); opacity: 0; }
+            40% { opacity: 0.95; }
+            100% { transform: translateY(26px); opacity: 0; }
+        }
+        .rain-drop {
+            animation: rainFall 1.05s linear infinite;
+        }
+
+        @keyframes cloudDrift {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(12px); }
+        }
+        .cloud-drift {
+            animation: cloudDrift 4.5s ease-in-out infinite;
+        }
+
+        @keyframes jetFly {
+            0% { transform: translateX(-35px); }
+            100% { transform: translateX(315px); }
+        }
+        .jet-plane {
+            animation: jetFly 6.8s linear infinite;
+        }
+
+        @keyframes meteorStreak {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            65% { transform: translate(-115px, 68px) scale(0.85); opacity: 1; }
+            85% { transform: translate(-145px, 85px) scale(1.3); opacity: 0.9; }
+            100% { transform: translate(-165px, 96px) scale(0.1); opacity: 0; }
+        }
+        .meteor-anim {
+            animation: meteorStreak 3.1s ease-in infinite;
+        }
+
+        @keyframes auroraWave {
+            0%, 100% { transform: skewX(-6deg) scaleY(1); opacity: 0.75; }
+            50% { transform: skewX(6deg) scaleY(1.12); opacity: 1; }
+        }
+        .aurora-wave {
+            animation: auroraWave 4s ease-in-out infinite;
+        }
+
+        @keyframes satelliteOrbit {
+            0% { transform: translateX(-20px) translateY(0px); }
+            50% { transform: translateX(130px) translateY(-10px); }
+            100% { transform: translateX(285px) translateY(0px); }
+        }
+        .satellite-move {
+            animation: satelliteOrbit 9s linear infinite;
+        }
+
+        @keyframes particleJitterFast {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(3px, -3px); }
+            50% { transform: translate(-3px, 2px); }
+            75% { transform: translate(2px, 3px); }
+        }
+        .particle-fast {
+            animation: particleJitterFast 0.45s infinite ease-in-out;
+        }
+
+        /* Canvas Game */
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            touch-action: none;
+        }
+
+        /* Range Slider Custom untuk Gradien Termis */
+        input[type="range"].astro-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(56, 189, 248, 0.25);
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"].astro-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+<div id="phone-viewport">
+    <!-- Latar Belakang Galaksi Berbintang -->
+    <div class="stars-bg"></div>
+
+    <!-- Header Navigasi Atas -->
+    <header class="relative z-20 px-4 pt-3.5 pb-2 flex items-center justify-between border-b border-indigo-500/25 bg-slate-950/65 backdrop-blur-md">
+        <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-indigo-600/40 border border-indigo-400/50 text-xs font-bold text-cyan-300">
+                🚀
+            </span>
+            <div>
+                <p class="text-[10px] uppercase tracking-wider text-indigo-300 font-semibold leading-none">Geografi Kelas X</p>
+                <p id="header-slide-title" class="text-xs font-bold text-white mt-0.5">1. Beranda Misi</p>
+            </div>
+        </div>
+
+        <!-- Indikator Titik Slide (6 Slide) -->
+        <div class="flex items-center gap-1.5" id="slide-dots">
+            <button onclick="goToSlide(0)" aria-label="Slide 1" class="w-5 h-2 rounded-full bg-cyan-400 transition-all"></button>
+            <button onclick="goToSlide(1)" aria-label="Slide 2" class="w-2 h-2 rounded-full bg-slate-600 transition-all"></button>
+            <button onclick="goToSlide(2)" aria-label="Slide 3" class="w-2 h-2 rounded-full bg-slate-600 transition-all"></button>
+            <button onclick="goToSlide(3)" aria-label="Slide 4" class="w-2 h-2 rounded-full bg-slate-600 transition-all"></button>
+            <button onclick="goToSlide(4)" aria-label="Slide 5" class="w-2 h-2 rounded-full bg-slate-600 transition-all"></button>
+            <button onclick="goToSlide(5)" aria-label="Slide 6" class="w-2 h-2 rounded-full bg-slate-600 transition-all"></button>
+        </div>
+    </header>
+
+    <!-- TRACK SLIDE UTAMA (6 SLIDE HORIZONTAL) -->
+    <main id="slides-track">
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 1: BERANDA VERTIKAL & SAMBUTAN ASTRONOT NASA        -->
+        <!-- ========================================================= -->
+        <section class="slide-page flex flex-col justify-between" id="slide-0">
+            <div class="mt-2 text-center">
+                <span class="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold tracking-widest uppercase bg-purple-600/30 text-purple-200 border border-purple-400/40 mb-2.5">
+                    ✨ Misi Eksplorasi Atmosfer ✨
+                </span>
+                <h1 class="text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-purple-300 leading-tight drop-shadow">
+                    JELAJAH<br>ATMOSFER
+                </h1>
+                <p class="text-xs text-indigo-200/90 mt-1.5 font-medium">
+                    Mengungkap Rahasia Selimut Udara, Cuaca, dan Iklim Planet Bumi
+                </p>
+            </div>
+
+            <!-- Ilustrasi SVG Karakter Pemandu Astronot NASA -->
+            <div class="my-2 flex flex-col items-center justify-center relative">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-b from-indigo-500/25 to-purple-600/10 border border-indigo-400/30 flex items-center justify-center relative astronaut-float shadow-2xl">
+                    <div class="absolute inset-1 rounded-full border border-dashed border-cyan-300/30 animate-spin" style="animation-duration: 24s;"></div>
+                    
+                    <svg viewBox="0 0 200 200" class="w-32 h-32 drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="52" y="95" width="96" height="58" rx="18" fill="#475569" stroke="#94a3b8" stroke-width="3"/>
+                        <rect x="62" y="102" width="76" height="68" rx="24" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+                        <rect x="78" y="122" width="44" height="24" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="88" cy="134" r="3.5" fill="#ef4444"/>
+                        <circle cx="100" cy="134" r="3.5" fill="#eab308"/>
+                        <circle cx="112" cy="134" r="3.5" fill="#22c55e"/>
+                        <rect x="108" y="108" width="22" height="10" rx="3" fill="#1d4ed8"/>
+                        <text x="119" y="115.5" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">NASA</text>
+                        <path d="M62 114 C40 104, 34 82, 46 72 C55 66, 65 76, 66 94" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="46" cy="72" r="8" fill="#38bdf8"/>
+                        <path d="M138 114 C156 120, 162 138, 150 148 C142 154, 134 144, 136 130" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="150" cy="148" r="8" fill="#38bdf8"/>
+                        <circle cx="100" cy="68" r="42" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3.5"/>
+                        <line x1="100" y1="26" x2="100" y2="14" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="100" cy="12" r="4.5" fill="#f43f5e"/>
+                        <rect x="68" y="44" width="64" height="46" rx="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                        <path d="M77 53 Q88 48 98 52" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75"/>
+                        <circle cx="88" cy="67" r="4" fill="#ffffff"/>
+                        <circle cx="112" cy="67" r="4" fill="#ffffff"/>
+                        <circle cx="89" cy="66" r="1.5" fill="#38bdf8"/>
+                        <circle cx="113" cy="66" r="1.5" fill="#38bdf8"/>
+                        <path d="M93 76 Q100 83 107 76" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                        <ellipse cx="81" cy="73" rx="4" ry="2.2" fill="#f472b6" opacity="0.7"/>
+                        <ellipse cx="119" cy="73" rx="4" ry="2.2" fill="#f472b6" opacity="0.7"/>
+                    </svg>
+                </div>
+
+                <div class="mt-2 px-3 py-1 rounded-full bg-indigo-950/90 border border-cyan-400/40 text-xs font-bold text-cyan-300 shadow">
+                    👩‍🚀 Pemandu Misi: Astronot NASA
+                </div>
+            </div>
+
+            <!-- Kotak Dialog Sambutan Storytelling -->
+            <div class="glass-card-purple p-4 shadow-xl relative">
+                <div class="flex items-center gap-2 mb-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="text-xs font-bold text-purple-200 tracking-wide">Transmisi Langsung Astronot NASA</span>
+                </div>
+                <p class="text-[13px] leading-relaxed text-slate-100">
+                    "Halo penjelajah! Pernah kepikiran nggak sih, di lapisan mana pesawat terbang tanpa terhalang oleh badai, atau kenapa meteor yang jatuh ke Bumi tiba-tiba terbakar habis sebelum menyentuh tanah? Yuk ikut NASA menjelajahi rahasia langit Bumi dari lapisan paling bawah sampai ke batas luar angkasa!"
+                </p>
+            </div>
+
+            <!-- Tombol Mulai Jelajah -->
+            <div class="mt-3">
+                <button onclick="goToSlide(1)" class="btn-galaxy w-full py-3.5 px-6 rounded-2xl text-white font-bold text-base flex items-center justify-center gap-2.5 shadow-lg">
+                    <span>Mulai Jelajah Atmosfer</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 2: PENGENALAN & LAPISAN ATMOSFER SETENGAH LINGKARAN -->
+        <!-- ========================================================= -->
+        <section class="slide-page space-y-4" id="slide-1">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Bab 01 • Selimut Bumi</span>
+                    <h2 class="text-xl font-bold text-white">Lapisan Atmosfer Bumi</h2>
+                </div>
+                <span class="text-2xl">🌍</span>
+            </div>
+
+            <!-- Kartu Pertanyaan Pemantik (Paragraf Naratif Mengalir Tanpa Bullet Point) -->
+            <div class="glass-card-purple p-4 space-y-2.5">
+                <div class="flex items-start gap-2.5">
+                    <span class="text-xl mt-0.5">🤔</span>
+                    <h3 class="text-sm font-bold text-amber-300 leading-snug">
+                        "Kalau udara di sekitar kita nggak kelihatan dan terasa ringan, kok bisa sih dia menahan panas matahari sekaligus melindungi Bumi dari hujan batu luar angkasa?"
+                    </h3>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-200 text-justify">
+                    Rahasianya terletak pada struktur berlapis dari selimut gas raksasa yang membungkus planet kita. Meskipun tampak transparan, udara memiliki massa yang ditarik oleh gravitasi Bumi sehingga membentuk lima tingkatan ketinggian dengan suhu, kerapatan molekul, dan peran yang saling melengkapi. Lapisan terbawah memusatkan uap air untuk menurunkan hujan penyubur daratan, lapisan di atasnya menyaring sinar ultraviolet berbahaya sekaligus menjadi jalur terbang yang tenang bagi pesawat jet, sementara lapisan-lapisan tinggi di atasnya membakar habis batuan meteoroid dan memantulkan gelombang radio ke seluruh penjuru dunia.
+                </p>
+
+                <!-- Dua Tombol Navigasi Terpisah: 'Apa itu Atmosfer?' & 'Komponen Penyusun Atmosfer' -->
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="openAtmosferInfoModal('pengertian')" class="py-2.5 px-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-bold text-[11px] flex flex-col items-center justify-center gap-1 transition text-center">
+                        <span class="text-base">📘</span>
+                        <span>Apa itu Atmosfer?</span>
+                    </button>
+                    <button onclick="openAtmosferInfoModal('komponen')" class="py-2.5 px-2.5 rounded-xl bg-purple-500/25 hover:bg-purple-500/35 border border-purple-400/50 text-purple-200 font-bold text-[11px] flex flex-col items-center justify-center gap-1 transition text-center">
+                        <span class="text-base">🧪</span>
+                        <span>Komponen Penyusun Atmosfer</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Diagram Interaktif 5 Lapisan Atmosfer Setengah Lingkaran dengan <textPath> -->
+            <div class="glass-card p-3.5">
+                <div class="flex items-center justify-between mb-1">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-purple-300">Radar 5 Lapisan Atmosfer</h3>
+                    <span class="text-[10px] text-slate-300 bg-slate-800 px-2 py-0.5 rounded-full">Ketuk busur lapisan</span>
+                </div>
+
+                <div class="w-full flex justify-center my-1">
+                    <svg viewBox="0 0 340 198" class="w-full max-w-[335px] overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="earthGrad" cx="50%" cy="100%" r="80%">
+                                <stop offset="0%" stop-color="#22c55e"/>
+                                <stop offset="65%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#1e3a8a"/>
+                            </radialGradient>
+
+                            <!-- Jalur Teks Melengkung Mengikuti Setiap Busur Setengah Lingkaran -->
+                            <path id="curve-eksosfer" d="M 22 184 A 148 148 0 0 1 318 184" fill="none"/>
+                            <path id="curve-termosfer" d="M 52 184 A 118 118 0 0 1 288 184" fill="none"/>
+                            <path id="curve-mesosfer" d="M 82 184 A 88 88 0 0 1 258 184" fill="none"/>
+                            <path id="curve-stratosfer" d="M 112 184 A 58 58 0 0 1 228 184" fill="none"/>
+                            <path id="curve-troposfer" d="M 136 184 A 34 34 0 0 1 204 184" fill="none"/>
+                        </defs>
+
+                        <!-- 5. Eksosfer -->
+                        <path id="arc-eksosfer" onclick="selectLayer('eksosfer')" class="atmosphere-arc"
+                              d="M 5 184 A 165 165 0 0 1 335 184 L 305 184 A 135 135 0 0 0 35 184 Z"
+                              fill="#311066" stroke="#a855f7" stroke-width="1.2"/>
+                        <text fill="#e9d5ff" font-size="8.8" font-weight="bold" letter-spacing="1.2" pointer-events="none">
+                            <textPath href="#curve-eksosfer" startOffset="50%" text-anchor="middle">5. EKSOSFER (&gt; 700 km)</textPath>
+                        </text>
+
+                        <!-- 4. Termosfer -->
+                        <path id="arc-termosfer" onclick="selectLayer('termosfer')" class="atmosphere-arc"
+                              d="M 35 184 A 135 135 0 0 1 305 184 L 275 184 A 105 105 0 0 0 65 184 Z"
+                              fill="#1e1b4b" stroke="#6366f1" stroke-width="1.2"/>
+                        <text fill="#c7d2fe" font-size="8.6" font-weight="bold" letter-spacing="1" pointer-events="none">
+                            <textPath href="#curve-termosfer" startOffset="50%" text-anchor="middle">4. TERMOSFER (80 - 700 km)</textPath>
+                        </text>
+
+                        <!-- 3. Mesosfer -->
+                        <path id="arc-mesosfer" onclick="selectLayer('mesosfer')" class="atmosphere-arc"
+                              d="M 65 184 A 105 105 0 0 1 275 184 L 245 184 A 75 75 0 0 0 95 184 Z"
+                              fill="#1d4ed8" stroke="#38bdf8" stroke-width="1.2"/>
+                        <text fill="#bae6fd" font-size="8.5" font-weight="bold" letter-spacing="0.8" pointer-events="none">
+                            <textPath href="#curve-mesosfer" startOffset="50%" text-anchor="middle">3. MESOSFER (50 - 80 km)</textPath>
+                        </text>
+
+                        <!-- 2. Stratosfer -->
+                        <path id="arc-stratosfer" onclick="selectLayer('stratosfer')" class="atmosphere-arc"
+                              d="M 95 184 A 75 75 0 0 1 245 184 L 215 184 A 45 45 0 0 0 125 184 Z"
+                              fill="#0284c7" stroke="#7dd3fc" stroke-width="1.2"/>
+                        <text fill="#ffffff" font-size="8.2" font-weight="bold" letter-spacing="0.5" pointer-events="none">
+                            <textPath href="#curve-stratosfer" startOffset="50%" text-anchor="middle">2. STRATOSFER (12-50 km)</textPath>
+                        </text>
+
+                        <!-- 1. Troposfer -->
+                        <path id="arc-troposfer" onclick="selectLayer('troposfer')" class="atmosphere-arc active-arc"
+                              d="M 125 184 A 45 45 0 0 1 215 184 L 195 184 A 25 25 0 0 0 145 184 Z"
+                              fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+                        <text fill="#0f172a" font-size="7.4" font-weight="800" letter-spacing="0.4" pointer-events="none">
+                            <textPath href="#curve-troposfer" startOffset="50%" text-anchor="middle">1. TROPOSFER</textPath>
+                        </text>
+
+                        <!-- Permukaan Bumi di Pusat Setengah Lingkaran -->
+                        <path d="M 145 184 A 25 25 0 0 1 195 184 Z" fill="url(#earthGrad)" stroke="#86efac" stroke-width="1.5"/>
+                        <text x="170" y="180" fill="#ffffff" font-size="7.5" font-weight="bold" text-anchor="middle">BUMI</text>
+                    </svg>
+                </div>
+
+                <!-- Tombol Navigasi Cepat 5 Lapisan -->
+                <div class="grid grid-cols-5 gap-1 mt-1">
+                    <button onclick="selectLayer('troposfer')" id="btn-layer-troposfer" class="layer-pill py-1.5 px-1 rounded-lg text-[10px] font-bold bg-cyan-500 text-slate-950 shadow">Troposfer</button>
+                    <button onclick="selectLayer('stratosfer')" id="btn-layer-stratosfer" class="layer-pill py-1.5 px-1 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-300">Stratosfer</button>
+                    <button onclick="selectLayer('mesosfer')" id="btn-layer-mesosfer" class="layer-pill py-1.5 px-1 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-300">Mesosfer</button>
+                    <button onclick="selectLayer('termosfer')" id="btn-layer-termosfer" class="layer-pill py-1.5 px-1 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-300">Termosfer</button>
+                    <button onclick="selectLayer('eksosfer')" id="btn-layer-eksosfer" class="layer-pill py-1.5 px-1 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-300">Eksosfer</button>
+                </div>
+            </div>
+
+            <!-- Kartu Detail Materi Lapisan Terpilih -->
+            <div id="layer-detail-card" class="glass-card-purple p-4 space-y-3 transition-all">
+                <!-- Diisi dinamis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 3: CUACA DAN IKLIM (ANIMASI INTERAKTIF + ALAT UKUR) -->
+        <!-- ========================================================= -->
+        <section class="slide-page space-y-4" id="slide-2">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-purple-300">Bab 02 • Dinamika Troposfer</span>
+                    <h2 class="text-xl font-bold text-white">Cuaca dan Iklim Bumi</h2>
+                </div>
+                <span class="text-2xl">⛅</span>
+            </div>
+
+            <!-- Pertanyaan Pemantik Cuaca & Iklim (Paragraf Naratif Mengalir) -->
+            <div class="glass-card-purple p-4 space-y-2.5">
+                <div class="flex items-start gap-2.5">
+                    <span class="text-xl mt-0.5">🌦️</span>
+                    <h3 class="text-sm font-bold text-cyan-300 leading-snug">
+                        "Kenapa ya pagi hari di kota kita bisa cerah banget, tapi tiba-tiba sorenya hujan deras? Lalu apa bedanya dengan wilayah kutub yang selalu dingin sepanjang tahun?"
+                    </h3>
+                </div>
+                <p class="text-xs leading-relaxed text-slate-200 text-justify">
+                    Perubahan keadaan langit yang berlangsung singkat dalam hitungan jam hingga beberapa hari pada wilayah yang sempit itulah yang disebut sebagai <strong class="text-cyan-300">cuaca</strong>. Sebaliknya, apabila para ahli klimatologi mengumpulkan dan menghitung rata-rata kondisi cuaca pada wilayah yang sangat luas selama rentang waktu panjang minimal tiga puluh tahun berturut-turut, barulah terbentuk gambaran <strong class="text-purple-300">iklim</strong> suatu kawasan. Wilayah kutub memiliki iklim dingin karena menerima sinar matahari secara miring sepanjang tahun, sedangkan Indonesia yang berada di garis khatulistiwa beriklim tropis basah dengan dinamika cuaca harian yang sangat aktif.
+                </p>
+            </div>
+
+            <!-- Navigasi Tab Unsur-Unsur Cuaca & Iklim -->
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 mb-2">Pilih Unsur Cuaca untuk Simulasi & Alat Ukurnya:</p>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button onclick="selectWeatherElement('penyinaran')" id="btn-weather-penyinaran" class="weather-tab py-2 px-2.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow">
+                        ☀️ Penyinaran Matahari
+                    </button>
+                    <button onclick="selectWeatherElement('suhu')" id="btn-weather-suhu" class="weather-tab py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-slate-800/90 text-slate-300 border border-slate-700">
+                        🌡️ Suhu Udara
+                    </button>
+                    <button onclick="selectWeatherElement('tekanan_angin')" id="btn-weather-tekanan_angin" class="weather-tab py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 col-span-2">
+                        🧭💨 Tekanan Udara dan Angin
+                    </button>
+                    <button onclick="selectWeatherElement('kelembapan')" id="btn-weather-kelembapan" class="weather-tab py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-slate-800/90 text-slate-300 border border-slate-700">
+                        💧 Kelembapan Udara
+                    </button>
+                    <button onclick="selectWeatherElement('hujan')" id="btn-weather-hujan" class="weather-tab py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-slate-800/90 text-slate-300 border border-slate-700">
+                        🌧️ Curah Hujan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Konten Detail Unsur Cuaca & Iklim (Dinamis) -->
+            <div id="weather-detail-container" class="space-y-3">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 4: FENOMENA GLOBAL EL NIÑO & LA NIÑA                -->
+        <!-- ========================================================= -->
+        <section class="slide-page space-y-4" id="slide-3">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Bab 03 • Studi Kasus</span>
+                    <h2 class="text-xl font-bold text-white">Studi Kasus: Fenomena El Niño dan La Niña</h2>
+                </div>
+                <span class="text-2xl">🌊</span>
+            </div>
+
+            <!-- Kartu Pengantar ENSO -->
+            <div class="glass-card-purple p-4 space-y-2">
+                <h3 class="text-sm font-bold text-cyan-300 leading-snug">
+                    "Kenapa Indonesia kadang mengalami kemarau panjang yang memicu kekeringan, tapi di tahun lain justru diguyur hujan deras nyaris tanpa henti?"
+                </h3>
+                <p class="text-xs leading-relaxed text-slate-200 text-justify">
+                    Perubahan pola musim tersebut berkaitan erat dengan fenomena <strong class="text-amber-300">ENSO (El Niño–Southern Oscillation)</strong>, yaitu penyimpangan suhu permukaan air laut di Samudra Pasifik bagian tengah dan timur yang memengaruhi sirkulasi angin pasat serta pembentukan awan hujan di atas kepulauan Indonesia.
+                </p>
+            </div>
+
+            <!-- Peta Animasi Interaktif Samudra Pasifik & Indonesia -->
+            <div class="glass-card p-3.5 space-y-2.5 border border-cyan-400/35">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-cyan-300">🖼️ Gambar Fenomena El Niño & La Niña</span>
+                    <span id="enso-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">
+                        Kondisi Normal
+                    </span>
+                </div>
+
+                <!-- Navigasi Mode ENSO -->
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button onclick="setEnsoMode('normal')" id="btn-enso-normal" class="py-2 px-1.5 rounded-xl text-[10.5px] font-bold bg-emerald-500 text-slate-950 shadow transition">
+                        ⚖️ Kondisi Normal
+                    </button>
+                    <button onclick="setEnsoMode('elnino')" id="btn-enso-elnino" class="py-2 px-1.5 rounded-xl text-[10.5px] font-semibold bg-slate-800 text-amber-200 border border-amber-500/30 transition">
+                        🔥 El Niño
+                    </button>
+                    <button onclick="setEnsoMode('lanina')" id="btn-enso-lanina" class="py-2 px-1.5 rounded-xl text-[10.5px] font-semibold bg-slate-800 text-sky-200 border border-sky-500/30 transition">
+                        🌧️ La Niña
+                    </button>
+                </div>
+
+                <!-- SVG Peta Animasi Indonesia - Samudra Pasifik - Amerika Selatan -->
+                <div id="enso-photo-wrap" class="rounded-xl overflow-hidden border border-slate-700 bg-white"></div>
+                <div id="enso-svg-wrap" class="hidden bg-slate-950 rounded-xl p-2 border border-slate-800 overflow-hidden">
+                    <svg id="enso-map-svg" viewBox="0 0 320 160" class="w-full h-36" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="320" height="160" fill="#082f49"/>
+                        <line x1="0" y1="84" x2="320" y2="84" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+                        <text x="160" y="80" fill="#cbd5e1" font-size="7" text-anchor="middle" opacity="0.75">GARIS KHATULISTIWA (0°)</text>
+
+                        <!-- Kolam Air Hangat Samudra Pasifik -->
+                        <ellipse id="enso-warm-pool" cx="95" cy="88" rx="68" ry="26" fill="#f97316" opacity="0.6"/>
+                        <text id="enso-pool-label" x="95" y="106" fill="#fed7aa" font-size="7.5" font-weight="bold" text-anchor="middle">Air Laut Hangat</text>
+
+                        <!-- Indikator Suhu Muka Laut Pasifik Timur -->
+                        <ellipse id="enso-east-sst" cx="235" cy="88" rx="42" ry="18" fill="#0284c7" opacity="0.55"/>
+                        <text id="enso-east-label" x="235" y="104" fill="#bae6fd" font-size="7" font-weight="bold" text-anchor="middle">Air Dingin (Upwelling)</text>
+
+                        <!-- Kepulauan Indonesia (Kiri / Pasifik Barat) -->
+                        <g fill="#22c55e" stroke="#86efac" stroke-width="1">
+                            <path d="M 14 74 L 28 86 L 24 90 L 10 78 Z"/>
+                            <path d="M 27 93 L 44 94 L 44 97 L 27 96 Z"/>
+                            <path d="M 33 72 L 46 71 L 48 83 L 34 84 Z"/>
+                            <path d="M 51 76 L 58 75 L 56 86 L 50 85 Z"/>
+                            <path d="M 65 80 L 80 82 L 79 90 L 65 88 Z"/>
+                        </g>
+                        <text x="42" y="114" fill="#86efac" font-size="8.5" font-weight="bold" text-anchor="middle">INDONESIA</text>
+
+                        <!-- Benua Amerika Selatan (Kanan / Pasifik Timur) -->
+                        <path d="M 278 52 L 320 52 L 320 152 L 288 152 L 282 112 L 272 84 Z" fill="#a16207" stroke="#fde047" stroke-width="1"/>
+                        <text x="298" y="96" fill="#fef08a" font-size="7.5" font-weight="bold" text-anchor="middle">AMERIKA</text>
+                        <text x="298" y="106" fill="#fef08a" font-size="7.5" font-weight="bold" text-anchor="middle">SELATAN</text>
+
+                        <!-- Panah Angin Pasat -->
+                        <g id="enso-wind-arrows">
+                            <path d="M 250 64 L 125 64" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 3"/>
+                            <polygon points="118,64 128,59 128,69" fill="#38bdf8"/>
+                            <text x="188" y="56" fill="#7dd3fc" font-size="8" font-weight="bold" text-anchor="middle">Angin Pasat Timur → Barat</text>
+                        </g>
+
+                        <!-- Awan Hujan di Wilayah Konveksi -->
+                        <g id="enso-rain-clouds" transform="translate(46, 36)">
+                            <circle cx="-10" cy="0" r="9" fill="#f8fafc"/>
+                            <circle cx="2" cy="-3" r="11" fill="#f8fafc"/>
+                            <circle cx="14" cy="0" r="9" fill="#f8fafc"/>
+                            <line x1="-6" y1="10" x2="-9" y2="20" stroke="#38bdf8" stroke-width="1.8" class="rain-drop"/>
+                            <line x1="2" y1="10" x2="-1" y2="20" stroke="#38bdf8" stroke-width="1.8" class="rain-drop"/>
+                            <line x1="10" y1="10" x2="7" y2="20" stroke="#38bdf8" stroke-width="1.8" class="rain-drop"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Penjelasan Naratif Dinamis Sesuai Mode ENSO -->
+                <div id="enso-narrative-box" class="p-3 rounded-xl bg-slate-900/80 border border-indigo-500/25 text-xs leading-relaxed text-slate-100 text-justify">
+                    <!-- Diisi otomatis oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Penjelasan Naratif Dampak bagi Indonesia + Embed Video YouTube -->
+            <div class="glass-card-purple p-4 space-y-2.5 text-xs leading-relaxed text-slate-100 text-justify">
+                <h3 class="text-sm font-extrabold text-amber-300">Dampak bagi Wilayah Indonesia</h3>
+                <p>
+                    Pada saat <strong class="text-amber-300">El Niño</strong> berlangsung, melemahnya angin pasat menyebabkan kolam air laut hangat bergeser menjauhi perairan Indonesia menuju Pasifik bagian tengah dan timur. Akibatnya, pembentukan awan hujan di atas kepulauan Nusantara berkurang drastis sehingga Indonesia mengalami musim kemarau yang lebih panjang dan kering, krisis air bersih, penurunan hasil panen padi akibat kekeringan sawah, serta meningkatnya kerawanan kebakaran hutan dan lahan gambut.
+                </p>
+                <p>
+                    Sebaliknya, ketika <strong class="text-sky-300">La Niña</strong> terjadi, angin pasat bertiup jauh lebih kencang dari timur ke barat dan mendorong penumpukan massa air laut hangat di perairan Indonesia. Penguapan yang sangat intensif memicu terbentuknya awan-awan hujan tebal yang mendatangkan curah hujan tinggi di atas normal, sehingga meningkatkan risiko banjir bandang, tanah longsor di wilayah pegunungan, serta gelombang tinggi di perairan Nusantara.
+                </p>
+
+                <!-- Sematan (Embed) Video Edukasi YouTube Responsif -->
+                <div class="pt-1">
+                    <div class="rounded-2xl overflow-hidden border border-purple-400/40 bg-slate-950">
+                        <div class="px-3 py-2 bg-indigo-950/90 border-b border-indigo-500/30 flex items-center justify-between">
+                            <span class="text-[11px] font-bold text-rose-300">▶️ Video Edukasi El Niño & La Niña</span>
+                            <span class="text-[9px] text-slate-400">YouTube</span>
+                        </div>
+                        <div class="relative w-full aspect-video bg-slate-900">
+                            <iframe class="w-full h-full"
+                                    src="https://www.youtube.com/embed/WPA-KpldDVc"
+                                    title="Penjelasan Visual El Nino dan La Nina"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 5: GAME LINTAS ATMOSFER (TANPA EVALUASI AKHIR)      -->
+        <!-- ========================================================= -->
+        <section class="slide-page flex flex-col justify-between" id="slide-4">
+            <!-- Layar Pembuka Game -->
+            <div id="game-intro-screen" class="my-auto space-y-4">
+                <div class="glass-card-purple p-5 text-center space-y-3 border-2 border-purple-400/40 shadow-2xl">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-indigo-600 to-pink-500 flex items-center justify-center text-4xl shadow-lg astronaut-float">
+                        🛸
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">
+                        Eksplorasi Materi Selesai!
+                    </span>
+                    <h2 class="text-xl font-extrabold text-white leading-snug">
+                        Game Lintas Atmosfer
+                    </h2>
+                    <p class="text-sm leading-relaxed text-slate-100">
+                        "Yeah selamat! Kamu telah menjelajahi atmosfer, sekarang mari bermain..."
+                    </p>
+                    <div class="bg-slate-900/80 rounded-xl p-3 text-left text-xs text-slate-300 space-y-1.5 border border-slate-700/70">
+                        <p class="font-bold text-cyan-300">Panduan Misi Penerbangan:</p>
+                        <p>1. Kendalikan pesawat astronot NASA melewati 5 lapisan atmosfer (Troposfer hingga Eksosfer), kumpulkan diamond (+10 poin) dan hindari badai petir.</p>
+                        <p>2. Di setiap lapisan terdapat 2 pos tantangan kuis dengan jarak terbang yang nyaman (total 10 soal pilihan ganda A, B, C, D, E).</p>
+                        <p>3. Game hanya bisa dimainkan <strong class="text-amber-300">1 kali</strong>, dan setiap soal dibatasi <strong class="text-amber-300">15 detik</strong>.</p>
+                    </div>
+                    <div id="game-name-box" class="space-y-2 text-left">
+                        <label class="text-[11px] font-bold text-cyan-300">Nama peserta didik</label>
+                        <input id="player-name" type="text" maxlength="60" placeholder="Tulis nama lengkapmu" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-sm text-white outline-none focus:border-cyan-400">
+                        <p id="name-error" class="hidden text-[11px] text-rose-300">Isi nama terlebih dahulu sebelum bermain.</p>
+                        <button onclick="tryStartGame()" class="btn-galaxy w-full py-3.5 px-6 rounded-2xl text-white font-extrabold text-base tracking-wide shadow-xl">🚀 Mulai Bermain</button>
+                    </div>
+                    <p id="game-locked-msg" class="hidden text-xs text-amber-200 bg-slate-900/80 border border-amber-400/40 rounded-xl p-3">Game sudah dimainkan di perangkat ini dan hanya bisa diakses 1 kali. Lanjutkan ke slide Penutup.</p>
+                </div>
+            </div>
+
+            <!-- Arena Permainan Aktif -->
+            <div id="game-arena-screen" class="hidden flex-col h-full space-y-2">
+                <div class="glass-card px-3 py-2 flex items-center justify-between text-xs">
+                    <div>
+                        <span class="text-[10px] text-slate-400 block">Lapisan Saat Ini</span>
+                        <span id="hud-layer" class="font-bold text-cyan-300">1. Troposfer</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-[10px] text-slate-400 block">Pos Soal</span>
+                        <span id="hud-quiz-count" class="font-bold text-purple-300">0 / 10</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[10px] text-slate-400 block">Skor & Energi</span>
+                        <span id="hud-score" class="font-bold text-amber-300">💎 0 | ❤️ 3</span>
+                    </div>
+                </div>
+
+                <!-- Kontainer Canvas Game Responsif -->
+                <div id="canvas-wrapper" class="relative flex-1 w-full min-h-[360px] rounded-2xl overflow-hidden border border-indigo-400/30 shadow-inner bg-slate-950">
+                    <canvas id="gameCanvas"></canvas>
+
+                    <div class="absolute bottom-3 left-3 right-3 flex justify-between pointer-events-none">
+                        <button id="btn-move-left" class="pointer-events-auto w-14 h-12 rounded-2xl bg-slate-900/75 border border-cyan-400/40 text-white text-xl font-bold active:bg-cyan-500/40 flex items-center justify-center shadow-lg">
+                            ◀
+                        </button>
+                        <span class="self-end text-[10px] text-slate-300/85 bg-slate-950/65 px-2.5 py-1 rounded-full">
+                            Geser layar untuk menghindari petir
+                        </span>
+                        <button id="btn-move-right" class="pointer-events-auto w-14 h-12 rounded-2xl bg-slate-900/75 border border-cyan-400/40 text-white text-xl font-bold active:bg-cyan-500/40 flex items-center justify-center shadow-lg">
+                            ▶
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layar Selesai Game (Ucapan Selamat & Skor Akhir Saja, Tanpa Evaluasi/Pembahasan) -->
+            <div id="game-finish-screen" class="hidden my-auto">
+                <div class="glass-card-purple p-6 text-center space-y-4 border-2 border-cyan-400/50 shadow-2xl">
+                    <div class="text-5xl">🏆</div>
+                    <h2 id="finish-title" class="text-xl font-extrabold text-white">Selamat! Misi Lintas Atmosfer Selesai!</h2>
+                    <p id="finish-summary" class="text-xs leading-relaxed text-slate-200">
+                        Hebat sekali, penjelajah! Kamu telah berhasil menembus seluruh lapisan atmosfer Bumi bersama astronot NASA dan menuntaskan tantangan misi.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-slate-900/85 border border-amber-400/40">
+                        <span class="text-xs text-slate-400 block uppercase tracking-wider">Skor Akhir Kamu</span>
+                        <span id="final-score-val" class="text-3xl font-extrabold text-amber-300 mt-1 block">💎 0</span>
+                    </div>
+                    <div class="space-y-2 pt-1">
+                        <p id="saved-note" class="text-[11px] text-emerald-300"></p>
+                        <button onclick="downloadResultCSV()" class="w-full py-3 px-4 rounded-xl bg-emerald-600/80 hover:bg-emerald-600 text-white font-bold text-xs border border-emerald-400/60">📥 Unduh Skor (Excel/CSV)</button>
+                        <button onclick="goToSlide(5)" class="w-full btn-galaxy py-3 px-4 rounded-xl text-white font-bold text-xs">🏁 Lanjut ke Penutup</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 6: SUMBER DAN DAFTAR PUSTAKA                        -->
+        <!-- ========================================================= -->
+        <section class="slide-page flex flex-col justify-center" id="slide-5">
+            <div class="glass-card-purple p-6 text-center space-y-4 border-2 border-purple-400/40 shadow-2xl">
+                <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-5xl shadow-lg astronaut-float">🧑‍🚀</div>
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">Misi Eksplorasi Atmosfer Selesai</span>
+                <h2 class="text-2xl font-extrabold text-white leading-snug">Terima Kasih Telah Menjelajahi Atmosfer!</h2>
+                <p class="text-sm leading-relaxed text-slate-100">Kamu sudah menembus lima lapisan atmosfer, mengenal unsur cuaca beserta alat ukurnya, dan memahami bagaimana El Niño dan La Niña memengaruhi hujan di Indonesia.</p>
+                <p class="text-xs leading-relaxed text-slate-300">Teruslah penasaran dengan langit di atas kepalamu. Setiap perubahan cuaca yang kamu lihat hari ini adalah pelajaran Geografi yang nyata.</p>
+                <p class="text-base font-bold text-amber-300">Sampai jumpa di misi berikutnya, Penjelajah Muda! 🚀</p>
+                <button onclick="goToSlide(0)" class="btn-galaxy w-full py-3 rounded-xl text-white font-bold text-sm">🏠 Kembali ke Beranda</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navigasi Bawah Tetap (Prev / Next Slide) -->
+    <nav class="absolute bottom-0 left-0 right-0 z-20 px-4 py-2.5 bg-slate-950/85 backdrop-blur-md border-t border-indigo-500/25 flex items-center justify-between">
+        <button id="btn-prev-slide" onclick="prevSlide()" class="px-3.5 py-2 rounded-xl bg-slate-800/90 text-slate-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-35 transition">
+            <span>◀</span>
+            <span>Sebelumnya</span>
+        </button>
+
+        <span id="nav-page-indicator" class="text-[11px] font-bold text-indigo-300">
+            Slide 1 / 6
+        </span>
+
+        <button id="btn-next-slide" onclick="nextSlide()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center gap-1.5 disabled:opacity-35 shadow transition">
+            <span>Lanjut</span>
+            <span>▶</span>
+        </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- MODAL PENJELASAN: "APA ITU ATMOSFER?" & "KOMPONEN"        -->
+    <!-- ========================================================= -->
+    <div id="modal-atmosfer" class="hidden absolute inset-0 z-40 bg-slate-950/85 backdrop-blur-md p-4 flex items-center justify-center">
+        <div class="glass-card-purple w-full max-h-[88%] overflow-y-auto p-5 space-y-3 border border-cyan-400/40 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-indigo-500/30 pb-2.5">
+                <h3 id="modal-atmosfer-title" class="text-base font-extrabold text-cyan-300">Apa itu Atmosfer?</h3>
+                <button onclick="closeAtmosferInfoModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-200 font-bold flex items-center justify-center">✕</button>
+            </div>
+
+            <!-- Tab Switcher di dalam Modal -->
+            <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="openAtmosferInfoModal('pengertian')" id="tab-modal-pengertian" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-cyan-500 text-slate-950">
+                    📘 Apa itu Atmosfer?
+                </button>
+                <button onclick="openAtmosferInfoModal('komponen')" id="tab-modal-komponen" class="py-2 px-2 rounded-xl text-[11px] font-semibold bg-slate-800 text-slate-300">
+                    🧪 Komponen Penyusun
+                </button>
+            </div>
+
+            <div id="modal-atmosfer-body" class="space-y-3 text-xs leading-relaxed text-slate-100">
+                <!-- Diisi dinamis -->
+            </div>
+
+            <button onclick="closeAtmosferInfoModal()" class="btn-galaxy w-full py-2.5 rounded-xl text-white font-bold text-xs">
+                Tutup & Jelajahi Lapisan
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL KUIS GAME (PILIHAN GANDA 5 OPSI A - E)              -->
+    <!-- ========================================================= -->
+    <div id="quiz-modal" class="hidden absolute inset-0 z-50 bg-slate-950/92 backdrop-blur-md p-4 flex items-center justify-center">
+        <div class="glass-card-purple w-full max-h-[90%] overflow-y-auto p-4 space-y-3 border-2 border-amber-400/50 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <span id="quiz-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">
+                    Pos Tantangan 1 / 10
+                </span>
+                <span id="quiz-layer-tag" class="text-[10px] font-bold text-cyan-300">Lapisan Troposfer</span>
+            </div>
+
+            <p id="quiz-question-text" class="text-xs font-bold leading-relaxed text-white">
+                Pertanyaan akan muncul di sini...
+            </p>
+
+            <!-- Daftar 5 Pilihan Jawaban (A, B, C, D, E) -->
+            <div id="quiz-options-list" class="space-y-2">
+                <!-- Diisi dinamis -->
+            </div>
+
+            <!-- Status Singkat Pilihan & Tombol Lanjut Terbang (Tanpa Pembahasan Evaluasi) -->
+            <div id="quiz-feedback-box" class="hidden p-3 rounded-xl text-xs leading-relaxed">
+                <p id="quiz-feedback-title" class="font-extrabold mb-1"></p>
+                <button onclick="continueAfterQuiz()" class="btn-galaxy w-full mt-2 py-2.5 rounded-xl text-white font-bold text-xs">
+                    Lanjutkan Penerbangan 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    /* =========================================================================
+       1. NAVIGASI SLIDE STORYTELLING (6 SLIDE HORIZONTAL)
+       ========================================================================= */
+    let currentSlide = 0;
+    const totalSlides = 6;
+    const slideTitles = [
+        "1. Beranda Misi",
+        "2. Lapisan Atmosfer",
+        "3. Cuaca & Iklim",
+        "4. Studi Kasus",
+        "5. Game Lintas Atmosfer",
+        "6. Penutup"
+    ];
+
+    function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+        currentSlide = index;
+
+        const track = document.getElementById('slides-track');
+        track.style.transform = `translateX(-${currentSlide * (100 / totalSlides)}%)`;
+
+        document.getElementById('header-slide-title').textContent = slideTitles[currentSlide];
+        document.getElementById('nav-page-indicator').textContent = `Slide ${currentSlide + 1} / ${totalSlides}`;
+
+        const dots = document.getElementById('slide-dots').children;
+        for (let i = 0; i < dots.length; i++) {
+            if (i === currentSlide) {
+                dots[i].className = "w-5 h-2 rounded-full bg-cyan-400 transition-all";
+            } else {
+                dots[i].className = "w-2 h-2 rounded-full bg-slate-600 transition-all";
+            }
+        }
+
+        document.getElementById('btn-prev-slide').disabled = (currentSlide === 0);
+        document.getElementById('btn-next-slide').disabled = (currentSlide === totalSlides - 1);
+
+        if (currentSlide !== 4 && gameState.running && !gameState.paused) {
+            gameState.paused = true;
+        } else if (currentSlide === 4 && gameState.running && gameState.paused && !gameState.inQuiz) {
+            gameState.paused = false;
+            lastTime = performance.now();
+            requestAnimationFrame(gameLoop);
+        }
+    }
+
+    function nextSlide() {
+        goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+        goToSlide(currentSlide - 1);
+    }
+
+    /* =========================================================================
+       2. MODAL 'APA ITU ATMOSFER?' & 'KOMPONEN PENYUSUN ATMOSFER'
+       ========================================================================= */
+    function openAtmosferInfoModal(tab) {
+        const modal = document.getElementById('modal-atmosfer');
+        const titleEl = document.getElementById('modal-atmosfer-title');
+        const bodyEl = document.getElementById('modal-atmosfer-body');
+        const btnPengertian = document.getElementById('tab-modal-pengertian');
+        const btnKomponen = document.getElementById('tab-modal-komponen');
+
+        modal.classList.remove('hidden');
+
+        if (tab === 'pengertian') {
+            titleEl.textContent = "Apa itu Atmosfer?";
+            btnPengertian.className = "py-2 px-2 rounded-xl text-[11px] font-bold bg-cyan-500 text-slate-950";
+            btnKomponen.className = "py-2 px-2 rounded-xl text-[11px] font-semibold bg-slate-800 text-slate-300";
+
+            bodyEl.innerHTML = `
+                <p class="text-justify">
+                    Secara asal kata, istilah <strong class="text-cyan-300">atmosfer</strong> berasal dari bahasa Yunani, yakni <em>atmos</em> yang bermakna uap atau gas dan <em>sphaira</em> yang berarti bola atau lapisan. Dengan demikian, atmosfer adalah selimut gas berlapis-lapis yang menyelubungi seluruh permukaan planet Bumi dan ikut berputar bersama rotasi Bumi akibat tarikan gaya gravitasi. Ketebalan lapisan udara ini mencapai lebih dari seribu kilometer ke arah ruang angkasa, bersifat tidak berwarna, tidak berbau, dan baru terasa kehadirannya saat bergerak sebagai hembusan angin.
+                </p>
+                <p class="text-justify">
+                    Atmosfer memegang peranan vital sebagai penjaga kehidupan di muka Bumi. Selimut udara ini mengatur keseimbangan suhu harian agar Bumi tidak membeku ekstrem pada malam hari maupun terbakar panas pada siang hari, menyaring radiasi sinar ultraviolet berbahaya dari Matahari, menghancurkan jutaan pecahan batuan meteoroid sebelum jatuh ke tanah, serta menjadi ruang berlangsungnya siklus hidrologi dan perambatan gelombang komunikasi radio.
+                </p>
+            `;
+        } else {
+            titleEl.textContent = "Komponen Penyusun Atmosfer";
+            btnPengertian.className = "py-2 px-2 rounded-xl text-[11px] font-semibold bg-slate-800 text-slate-300";
+            btnKomponen.className = "py-2 px-2 rounded-xl text-[11px] font-bold bg-purple-500 text-white";
+
+            bodyEl.innerHTML = `
+                <!-- Grafik Batang Visual Proporsi Gas -->
+                <div class="p-3 rounded-xl bg-slate-900/90 border border-indigo-500/30 space-y-2">
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px]">
+                            <span class="font-bold text-purple-300">Nitrogen (N₂)</span>
+                            <span class="font-extrabold text-white">78%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-purple-500 to-indigo-400 rounded-full" style="width: 78%"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px]">
+                            <span class="font-bold text-cyan-300">Oksigen (O₂)</span>
+                            <span class="font-extrabold text-white">21%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-cyan-400 to-sky-500 rounded-full" style="width: 21%"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px]">
+                            <span class="font-bold text-emerald-300">Argon (Ar), CO₂ & Uap Air</span>
+                            <span class="font-extrabold text-white">1%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                            <div class="h-full bg-amber-400 rounded-full" style="width: 4%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Penjelasan dalam Paragraf Naratif Mengalir Tanpa Bullet Point -->
+                <p class="text-justify">
+                    Udara kering di atmosfer Bumi tersusun atas campuran berbagai gas yang didominasi oleh <strong class="text-purple-300">Nitrogen (N₂)</strong> sebesar sekitar 78 persen dan <strong class="text-cyan-300">Oksigen (O₂)</strong> sebesar sekitar 21 persen. Gas nitrogen berperan penting menyuburkan tanah melalui siklus nitrogen serta mengencerkan oksigen agar proses pembakaran di alam tidak berlangsung terlalu cepat. Sementara itu, oksigen menjadi gas utama yang dihirup oleh manusia dan hewan untuk bernapas serta menghasilkan energi metabolisme kehidupan.
+                </p>
+                <p class="text-justify">
+                    Satu persen sisanya terdiri atas gas mulia <strong class="text-emerald-300">Argon (Ar)</strong> sekitar 0,93 persen, <strong class="text-amber-300">Karbon Dioksida (CO₂)</strong> sekitar 0,04 persen, serta gas-gas variabel seperti <strong class="text-sky-300">uap air (H₂O)</strong>, ozon, neon, dan helium. Meskipun jumlah karbon dioksida dan uap air tergolong kecil, keduanya sangat menentukan dinamika iklim Bumi karena mampu menyerap panas radiasi permukaan Bumi melalui efek rumah kaca alami sekaligus menjadi bahan baku utama pembentukan awan hujan dan proses fotosintesis tumbuhan.
+                </p>
+            `;
+        }
+    }
+
+    function closeAtmosferInfoModal() {
+        document.getElementById('modal-atmosfer').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       3. DATA & ANIMASI 5 LAPISAN ATMOSFER (NARATIF MENGALIR + SIMULASI)
+       ========================================================================= */
+    const atmosphereLayersData = {
+        troposfer: {
+            name: "1. Troposfer",
+            altitude: "0 – 12 km di atas permukaan laut",
+            temp: "Menurun 0,6°C setiap naik 100 m (Gradien Termis)",
+            badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-400/40",
+            hasLapseRateSim: true,
+            visualCaption: "Foto peristiwa cuaca (awan bergerak, hujan turun, dan kilat petir) di Troposfer.",
+            visualSVG: `
+                <svg viewBox="0 0 320 135" class="w-full h-32 bg-gradient-to-b from-sky-900 via-sky-700 to-slate-800" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="114" width="145" height="21" fill="#0284c7"/>
+                    <rect x="145" y="114" width="175" height="21" fill="#15803d"/>
+                    <circle cx="278" cy="26" r="15" fill="#fbbf24" opacity="0.85"/>
+                    <!-- Awan Bergerak + Hujan + Kilat Petir -->
+                    <g class="cloud-drift" transform="translate(95, 36)">
+                        <ellipse cx="0" cy="0" rx="34" ry="16" fill="#cbd5e1"/>
+                        <ellipse cx="28" cy="-4" rx="30" ry="18" fill="#94a3b8"/>
+                        <ellipse cx="-24" cy="4" rx="24" ry="13" fill="#e2e8f0"/>
+                        <!-- Kilat Petir -->
+                        <polygon points="8,12 -2,30 6,30 -1,48 16,25 8,25" fill="#facc15" class="sun-ray"/>
+                        <!-- Rintik Hujan Turun -->
+                        <line x1="-22" y1="16" x2="-26" y2="36" stroke="#bae6fd" stroke-width="2" class="rain-drop"/>
+                        <line x1="-8" y1="18" x2="-12" y2="38" stroke="#bae6fd" stroke-width="2" class="rain-drop"/>
+                        <line x1="22" y1="16" x2="18" y2="36" stroke="#bae6fd" stroke-width="2" class="rain-drop"/>
+                        <line x1="36" y1="18" x2="32" y2="38" stroke="#bae6fd" stroke-width="2" class="rain-drop"/>
+                    </g>
+                    <g class="cloud-drift" transform="translate(225, 42)" style="animation-delay: 1.5s;">
+                        <ellipse cx="0" cy="0" rx="22" ry="11" fill="#e2e8f0" opacity="0.85"/>
+                        <ellipse cx="18" cy="2" rx="18" ry="9" fill="#cbd5e1" opacity="0.85"/>
+                    </g>
+                    <text x="160" y="128" fill="#ffffff" font-size="8.5" font-weight="bold" text-anchor="middle">Dinamika Awan, Hujan & Kilat Petir di Troposfer</text>
+                </svg>
+            `,
+            narrative: `Troposfer adalah lapisan atmosfer paling bawah yang bersentuhan langsung dengan permukaan Bumi tempat seluruh makhluk hidup beraktivitas. Ketebalannya bervariasi mulai dari sekitar delapan kilometer di wilayah kutub hingga enam belas kilometer di daerah khatulistiwa karena pemanasan matahari yang lebih intensif di garis ekuator. Sekitar delapan puluh persen massa gas atmosfer serta hampir seluruh kandungan uap air terkonsentrasi di lapisan ini, sehingga seluruh peristiwa cuaca seperti pembentukan awan, hujan, kilat petir, dan angin terjadi sepenuhnya di troposfer. Di lapisan ini berlaku hukum gradien termis, yakni setiap kenaikan ketinggian seratus meter menyebabkan suhu udara turun rata-rata sebesar 0,6 derajat Celsius.`
+        },
+        stratosfer: {
+            name: "2. Stratosfer",
+            altitude: "12 – 50 km di atas permukaan laut",
+            temp: "Meningkat seiring ketinggian hingga sekitar 0°C",
+            badgeColor: "bg-sky-500/20 text-sky-300 border-sky-400/40",
+            hasLapseRateSim: false,
+            visualCaption: "Foto pesawat jet terbang stabil di atas awan dan lapisan Ozon memantulkan sinar UV.",
+            visualSVG: `
+                <svg viewBox="0 0 320 135" class="w-full h-32 bg-gradient-to-b from-indigo-950 via-sky-800 to-sky-600" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Lapisan Ozon (O3) -->
+                    <rect x="0" y="18" width="320" height="18" fill="rgba(56, 189, 248, 0.25)"/>
+                    <line x1="0" y1="18" x2="320" y2="18" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5 3"/>
+                    <line x1="0" y1="36" x2="320" y2="36" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5 3"/>
+                    <text x="160" y="30" fill="#7dd3fc" font-size="8.5" font-weight="bold" text-anchor="middle">LAPISAN OZON (O₃) — MEMANTULKAN & MENYERAP UV</text>
+                    <!-- Sinar UV Dipantulkan -->
+                    <path d="M 60 2 L 82 18 L 104 3" stroke="#f43f5e" stroke-width="2" fill="none" class="sun-ray"/>
+                    <polygon points="104,3 97,4 102,9" fill="#f43f5e"/>
+                    <path d="M 225 2 L 247 18 L 269 3" stroke="#f43f5e" stroke-width="2" fill="none" class="sun-ray"/>
+                    <polygon points="269,3 262,4 267,9" fill="#f43f5e"/>
+                    <!-- Pesawat Jet Terbang Stabil di Atas Awan -->
+                    <g class="jet-plane" transform="translate(40, 68)">
+                        <path d="M -28 0 L 22 0 L 32 4 L 22 7 L -24 7 L -32 -4 L -24 -4 Z" fill="#f8fafc"/>
+                        <polygon points="-4,0 8,-10 14,0" fill="#38bdf8"/>
+                        <line x1="-70" y1="4" x2="-32" y2="4" stroke="#ffffff" stroke-width="2" opacity="0.65"/>
+                    </g>
+                    <!-- Puncak Awan Cuaca Tertahan di Bawah -->
+                    <ellipse cx="50" cy="126" rx="55" ry="18" fill="#cbd5e1" opacity="0.85"/>
+                    <ellipse cx="155" cy="128" rx="65" ry="20" fill="#e2e8f0" opacity="0.9"/>
+                    <ellipse cx="265" cy="125" rx="60" ry="18" fill="#cbd5e1" opacity="0.85"/>
+                    <text x="160" y="129" fill="#0f172a" font-size="8" font-weight="bold" text-anchor="middle">Jalur Pesawat Jet Stabil & Bebas Badai Awan</text>
+                </svg>
+            `,
+            narrative: `Stratosfer membentang tepat di atas lapisan tropopause hingga ketinggian lima puluh kilometer dengan kondisi udara yang sangat kering, tenang, dan bebas dari pergolakan awan hujan. Kestabilan atmosfer tanpa turbulensi badai menjadikan bagian bawah stratosfer sebagai lintasan terbang paling aman dan efisien bagi pesawat jet jarak jauh. Pada ketinggian dua puluh hingga tiga puluh lima kilometer di dalam lapisan ini terdapat konsentrasi gas ozon yang menyerap serta memantulkan sebagian besar radiasi sinar ultraviolet berenergi tinggi dari Matahari, sehingga suhu udara di stratosfer justru meningkat seiring bertambahnya ketinggian dan makhluk hidup di permukaan Bumi terlindungi dari bahaya radiasi UV.`
+        },
+        mesosfer: {
+            name: "3. Mesosfer",
+            altitude: "50 – 80 km di atas permukaan laut",
+            temp: "Turun drastis hingga -90°C (Lapisan Terdingin)",
+            badgeColor: "bg-blue-500/20 text-blue-300 border-blue-400/40",
+            hasLapseRateSim: false,
+            visualCaption: "Foto batu meteor yang meluncur masuk lalu terbakar dan hancur sebelum mencapai Bumi.",
+            visualSVG: `
+                <svg viewBox="0 0 320 135" class="w-full h-32 bg-gradient-to-b from-slate-950 via-indigo-950 to-blue-900" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="35" cy="22" r="1.5" fill="#ffffff"/>
+                    <circle cx="115" cy="18" r="1.2" fill="#93c5fd"/>
+                    <circle cx="290" cy="30" r="1.5" fill="#ffffff"/>
+                    <!-- Meteor Meluncur Masuk & Terbakar Habis -->
+                    <g class="meteor-anim" transform="translate(265, 18)">
+                        <polygon points="0,0 45,-26 32,-10 52,-16 24,4" fill="#f97316" opacity="0.85"/>
+                        <polygon points="0,0 26,-15 16,2" fill="#fde047"/>
+                        <circle cx="0" cy="0" r="7" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+                        <circle cx="-12" cy="8" r="2.2" fill="#facc15"/>
+                        <circle cx="-6" cy="-9" r="2" fill="#fb923c"/>
+                        <circle cx="9" cy="10" r="2.5" fill="#ef4444"/>
+                    </g>
+                    <text x="160" y="114" fill="#bae6fd" font-size="8.5" font-weight="bold" text-anchor="middle">Gesekan Udara Membakar & Menghancurkan Meteor</text>
+                    <text x="160" y="126" fill="#7dd3fc" font-size="8" text-anchor="middle">Lapisan Terdingin Atmosfer (-90°C)</text>
+                </svg>
+            `,
+            narrative: `Memasuki ketinggian lima puluh hingga delapan puluh kilometer, kita berada pada lapisan mesosfer yang merupakan lapisan paling dingin di atmosfer Bumi dengan suhu puncak merosot hingga minus sembilan puluh derajat Celsius. Meskipun udaranya tipis dan dingin, kerapatan molekul gas di mesosfer sudah cukup besar untuk menghasilkan gaya gesek luar biasa kuat terhadap batuan meteoroid yang melesat masuk dari ruang angkasa dengan kecepatan puluhan kilometer per detik. Gesekan hebat tersebut membuat batu meteor berpijar panas, pecah berkeping-keping, dan terbakar habis di angkasa menjadi fenomena bintang jatuh sebelum sempat menghantam permukaan Bumi.`
+        },
+        termosfer: {
+            name: "4. Termosfer (Ionosfer)",
+            altitude: "80 – 700 km di atas permukaan laut",
+            temp: "Meningkat ekstrem hingga lebih dari 1.500°C",
+            badgeColor: "bg-indigo-500/20 text-indigo-300 border-indigo-400/40",
+            hasLapseRateSim: false,
+            visualCaption: "Foto cahaya Aurora hijau-ungu menari di langit kutub dan pemantulan gelombang radio.",
+            visualSVG: `
+                <svg viewBox="0 0 320 135" class="w-full h-32 bg-gradient-to-b from-slate-950 via-purple-950 to-slate-900" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="auroraGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+                            <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.5"/>
+                            <stop offset="100%" stop-color="#a855f7" stop-opacity="0.25"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Tirai Cahaya Aurora Hijau-Ungu -->
+                    <path d="M 20 105 Q 80 65 140 95 T 290 80 L 290 15 Q 200 35 140 20 T 20 30 Z" fill="url(#auroraGrad)" class="aurora-wave"/>
+                    <!-- Pemantulan Gelombang Radio Ionosfer -->
+                    <path d="M 45 128 L 110 42 L 185 128" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+                    <circle cx="110" cy="42" r="4" fill="#f472b6"/>
+                    <text x="160" y="124" fill="#e9d5ff" font-size="8.5" font-weight="bold" text-anchor="middle">Aurora Kutub & Pemantulan Gelombang Radio Ionosfer</text>
+                </svg>
+            `,
+            narrative: `Pada ketinggian delapan puluh hingga tujuh ratus kilometer terbentang lapisan termosfer yang mengalami lonjakan suhu sangat tinggi hingga melampaui seribu lima ratus derajat Celsius akibat penyerapan langsung radiasi sinar-X dan ultraviolet Matahari oleh molekul oksigen serta nitrogen. Proses penyerapan energi radiasi tersebut melepaskan elektron dari atom gas sehingga membentuk lapisan ion bermuatan listrik yang disebut ionosfer. Lapisan ionosfer berperan penting memantulkan gelombang radio jarak jauh untuk komunikasi antarbenua, sekaligus menghasilkan pertunjukan cahaya warna-warni Aurora Borealis dan Aurora Australis ketika partikel angin surya bertumbukan dengan atom gas di wilayah kutub.`
+        },
+        eksosfer: {
+            name: "5. Eksosfer",
+            altitude: "> 700 km hingga batas luar angkasa",
+            temp: "Fluktuasi ekstrem, pengaruh gravitasi Bumi sangat lemah",
+            badgeColor: "bg-purple-500/20 text-purple-300 border-purple-400/40",
+            hasLapseRateSim: false,
+            visualCaption: "Foto satelit buatan yang mengorbit Bumi di batas luar angkasa.",
+            visualSVG: `
+                <svg viewBox="0 0 320 135" class="w-full h-32 bg-slate-950" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="28" cy="24" r="1.4" fill="#ffffff"/>
+                    <circle cx="95" cy="16" r="1.2" fill="#c084fc"/>
+                    <circle cx="210" cy="22" r="1.6" fill="#ffffff"/>
+                    <circle cx="285" cy="35" r="1.3" fill="#38bdf8"/>
+                    <path d="M -20 145 Q 160 95 340 145 L 340 155 L -20 155 Z" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+                    <path d="M 10 58 Q 160 28 310 58" stroke="#6366f1" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+                    <!-- Satelit Mengorbit Bumi -->
+                    <g class="satellite-move" transform="translate(20, 48)">
+                        <rect x="-18" y="-5" width="12" height="10" fill="#2563eb" stroke="#93c5fd" stroke-width="1"/>
+                        <rect x="6" y="-5" width="12" height="10" fill="#2563eb" stroke="#93c5fd" stroke-width="1"/>
+                        <rect x="-5" y="-6" width="10" height="12" rx="2" fill="#e2e8f0"/>
+                        <path d="M -4 10 Q 0 14 4 10" stroke="#38bdf8" stroke-width="1.5" fill="none" class="sun-ray"/>
+                        <path d="M -7 15 Q 0 21 7 15" stroke="#38bdf8" stroke-width="1.5" fill="none" class="sun-ray"/>
+                    </g>
+                    <g transform="translate(245, 32) scale(0.75)">
+                        <rect x="-16" y="-4" width="10" height="8" fill="#7c3aed" stroke="#ddd6fe" stroke-width="1"/>
+                        <rect x="6" y="-4" width="10" height="8" fill="#7c3aed" stroke="#ddd6fe" stroke-width="1"/>
+                        <rect x="-4" y="-5" width="8" height="10" rx="2" fill="#f8fafc"/>
+                    </g>
+                    <text x="160" y="128" fill="#e0f2fe" font-size="8.5" font-weight="bold" text-anchor="middle">Lintasan Orbit Satelit Buatan di Batas Luar Angkasa</text>
+                </svg>
+            `,
+            narrative: `Eksosfer adalah lapisan atmosfer paling luar pada ketinggian di atas tujuh ratus kilometer yang menjadi zona peralihan terakhir antara selimut udara Bumi dan ruang antarplanet yang hampa udara. Karena gaya gravitasi Bumi di ketinggian ini sudah sangat lemah, atom-atom gas ringan seperti hidrogen dan helium bergerak sangat bebas hingga sebagian di antaranya dapat terlepas ke luar angkasa. Kerapatan udara di eksosfer sangat renggang sehingga tidak menimbulkan hambatan gesek yang berarti, menjadikannya jalur orbit ideal bagi ribuan satelit cuaca, satelit pemetaan Bumi, navigasi GPS, dan satelit telekomunikasi global.`
+        }
+    };
+
+    const ISS = 'https://commons.wikimedia.org/wiki/Special:FilePath/Sunset_from_the_ISS.JPG?width=800';
+    const LAYER_PHOTOS = {
+        troposfer:  { url: 'https://imgix2.ruangguru.com/assets/miscellaneous/jpg_e60aoy_9789.jpg', pos: '50% 50%', credit: 'Roboguru / Ruangguru' },
+        stratosfer: { url: 'https://edumasterprivat.com/wp-content/uploads/2023/12/Lapisan-Stratosfer-2-400x250-1.webp', alt: ['https://awsimages.detik.net.id/community/media/visual/2023/05/15/stratosfer.png?w=700&q=90', 'https://commons.wikimedia.org/wiki/Special:FilePath/Curvature_of_the_Earth.png?width=800'], pos: '50% 50%', credit: 'Edumaster' },
+        mesosfer:   { url: 'https://kikigeografi.wordpress.com/wp-content/uploads/2015/12/mesosfer-meteor.jpg?w=748', pos: '50% 50%', credit: 'Geography Education' },
+        termosfer:  { url: 'https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:low,w_640/v1634025439/01h6b6416kpebppmcpmr593wm6.jpg', pos: '50% 50%', credit: 'kumparan.com / Pexels' },
+        eksosfer:   { url: 'https://www.worldatlas.com/r/w1200/upload/eb/71/a3/shutterstock-554018062.jpg', alt: [ISS], pos: '50% 50%', credit: 'WorldAtlas' }
+    };
+    const LAYER_SVG = {};
+    const LAYER_LIST = {};
+    function layerImgFail(img, key) {
+        const i = (+img.dataset.i) + 1, list = LAYER_LIST[key];
+        if (i < list.length) { img.dataset.i = i; img.src = list[i]; return; }
+        img.parentNode.innerHTML = LAYER_SVG[key] + '<p class="px-3 py-1 text-[10px] text-amber-300 bg-slate-950">⚠️ Foto tidak dapat dimuat. Periksa koneksi internet atau buka file ini langsung di Chrome.</p>';
+    }
+    function layerVisualHTML(key, data) {
+        LAYER_SVG[key] = data.visualSVG;
+        const p = LAYER_PHOTOS[key];
+        if (!p) return data.visualSVG;
+        LAYER_LIST[key] = [p.url].concat(p.alt || []);
+        return `<div class="relative"><img src="${p.url}" data-i="0" alt="${data.name}" loading="lazy" referrerpolicy="no-referrer"
+            onerror="layerImgFail(this,'${key}')" class="w-full h-40 object-cover" style="object-position:${p.pos}">
+            <span class="absolute bottom-1 right-1.5 text-[8.5px] px-1.5 py-0.5 rounded bg-slate-950/75 text-slate-300">📷 ${p.credit}</span></div>`;
+    }
+
+    function selectLayer(layerKey) {
+        const data = atmosphereLayersData[layerKey];
+        if (!data) return;
+
+        document.querySelectorAll('.atmosphere-arc').forEach(el => el.classList.remove('active-arc'));
+        const activeArc = document.getElementById(`arc-${layerKey}`);
+        if (activeArc) activeArc.classList.add('active-arc');
+
+        document.querySelectorAll('.layer-pill').forEach(btn => {
+            btn.className = "layer-pill py-1.5 px-1 rounded-lg text-[10px] font-semibold bg-slate-800 text-slate-300 transition";
+        });
+        const activeBtn = document.getElementById(`btn-layer-${layerKey}`);
+        if (activeBtn) {
+            activeBtn.className = "layer-pill py-1.5 px-1 rounded-lg text-[10px] font-bold bg-cyan-400 text-slate-950 shadow transition";
+        }
+
+        let lapseRateHTML = "";
+        if (data.hasLapseRateSim) {
+            lapseRateHTML = `
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-cyan-400/40 space-y-2.5">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-xs font-extrabold text-cyan-300">🧮 Simulator Gradien Termis</span>
+                        <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 text-[10px] font-mono font-bold">T = T₀ - 0,6 × (h / 100)</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-snug">
+                        Geser ketinggian tempat (<em>h</em>) untuk melihat penurunan suhu udara secara visual (suhu pantai awal <strong>T₀ = 28°C</strong>):
+                    </p>
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] font-bold">
+                            <span class="text-emerald-300">Ketinggian (h): <span id="lapse-alt-val">1.500</span> mdpl</span>
+                            <span class="text-amber-300">Suhu (T): <span id="lapse-temp-val">19,0</span>°C</span>
+                        </div>
+                        <input type="range" min="0" max="4000" step="100" value="1500" oninput="updateLapseRateSim(this.value)" class="astro-slider">
+                    </div>
+                    <div id="lapse-formula-step" class="p-2 rounded-lg bg-slate-950/90 border border-slate-800 text-[10.5px] font-mono text-cyan-200">
+                        T = 28°C - 0,6 × (1.500 / 100) = 28°C - 9,0°C = 19,0°C
+                    </div>
+                </div>
+            `;
+        }
+
+        const container = document.getElementById('layer-detail-card');
+        container.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <h3 class="text-base font-extrabold text-white">${data.name}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${data.badgeColor}">
+                    ${data.altitude}
+                </span>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-indigo-400/30 bg-slate-950">
+                ${layerVisualHTML(layerKey, data)}
+                <p class="px-3 py-1.5 text-[10px] text-indigo-200 bg-slate-950/90 italic border-t border-slate-800">
+                    ✨ ${data.visualCaption}
+                </p>
+            </div>
+
+            <div class="px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-700/70 text-[11px] text-amber-200">
+                <strong>Karakteristik Suhu:</strong> ${data.temp}
+            </div>
+
+            ${lapseRateHTML}
+
+            <p class="text-xs leading-relaxed text-slate-100 text-justify">
+                ${data.narrative}
+            </p>
+        `;
+    }
+
+    function updateLapseRateSim(altitudeMeters) {
+        const h = parseInt(altitudeMeters, 10);
+        const t0 = 28.0;
+        const drop = 0.6 * (h / 100);
+        const finalTemp = (t0 - drop).toFixed(1);
+
+        document.getElementById('lapse-alt-val').textContent = h.toLocaleString('id-ID');
+        document.getElementById('lapse-temp-val').textContent = finalTemp.replace('.', ',');
+        document.getElementById('lapse-formula-step').textContent =
+            `T = 28°C - 0,6 × (${h} / 100) = 28°C - ${drop.toFixed(1).replace('.', ',')}°C = ${finalTemp.replace('.', ',')}°C`;
+    }
+
+    /* =========================================================================
+       4. DATA & SIMULASI UNSUR CUACA DAN IKLIM (DENGAN FALLBACK SVG RAPI)
+       ========================================================================= */
+    const weatherElementsData = {
+        penyinaran: {
+            title: "1. Penyinaran Matahari (Radiasi Surya)",
+            tabActiveClass: "weather-tab py-2 px-2.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow",
+            simType: "sun",
+            tools: [
+                {
+                    toolName: "Campbell-Stokes (Pencatat Lama Penyinaran)",
+                    toolSourceUrl: "https://staklim-sumsel.bmkg.go.id/campbell-stokes/",
+                    toolSourceLabel: "Sumber: BMKG Staklim Sumsel",
+                    toolImgUrl: "https://staklim-sumsel.bmkg.go.id/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-29-at-16.14.26-768x1024.jpeg",
+                    fallbackType: "campbell",
+                    toolDesc: "Bola kaca pejal yang memfokuskan sinar matahari untuk membakar kertas pias berskala jam sehingga lama penyinaran terukur akurat."
+                }
+            ],
+            paragraphs: [
+                "Matahari merupakan sumber energi utama yang menggerakkan seluruh dinamika cuaca dan iklim di Bumi melalui pancaran gelombang elektromagnetik. Besarnya panas matahari yang diterima oleh permukaan Bumi sangat bergantung pada sudut datang sinar matahari, durasi penyinaran harian, tutupan awan, serta sifat permukaan daratan maupun lautan. Ketika matahari berada tepat di atas kepala pada tengah hari, berkas sinarnya jatuh tegak lurus dan terkonsentrasi pada bidang yang sempit sehingga terasa jauh lebih panas dibandingkan pada pagi atau sore hari ketika sinar datang condong secara miring dan tersebar ke wilayah yang lebih luas.",
+                "Selain sudut datang, awan dan partikel atmosfer turut menyaring intensitas radiasi yang sampai ke permukaan tanah melalui pemantulan (albedo), hamburan, dan penyerapan. Awan tebal dan hamparan salju memantulkan sebagian besar cahaya matahari kembali ke angkasa, sementara lautan dan daratan gelap menyerap energi panas lebih banyak untuk kemudian menghangatkan udara di atasnya."
+            ]
+        },
+        suhu: {
+            title: "2. Suhu Udara (Temperatur Atmosfer)",
+            tabActiveClass: "weather-tab py-2 px-2.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow",
+            simType: "temp",
+            tools: [
+                {
+                    toolName: "Termometer Digital Putih ATuMan TH-Mini",
+                    toolSourceUrl: "https://lsi.fleischhacker-asia.biz/termometer-laboratorium-pengertian-fungsi-dan-jenis-jenis/",
+                    toolSourceLabel: "Sumber: LSI Fleischhacker",
+                    toolImgUrl: "https://lsi.fleischhacker-asia.biz/wp-content/uploads/2022/07/WhatsApp-Image-2022-07-04-at-16.46.38-1.jpeg",
+                    fallbackType: "thermometer",
+                    toolDesc: "Termometer digital layar LCD yang mengukur derajat panas atau dinginnya udara dalam satuan derajat Celsius (°C)."
+                }
+            ],
+            paragraphs: [
+                "Suhu udara menyatakan derajat panas atau dinginnya massa udara pada suatu tempat dan waktu tertentu. Secara fisis, ketika suhu udara meningkat tinggi, molekul-molekul gas menyerap energi panas sehingga bergerak sangat lincah, saling menjauh atau memuai, dan kerapatan udaranya berkurang. Sebaliknya, ketika suhu udara turun menjadi rendah, energi gerak molekul berkurang sehingga partikel udara melambat, saling merapat atau menyusut, dan menjadi lebih padat.",
+                "Lapisan udara troposfer tidak dipanaskan secara langsung oleh sinar matahari yang melewatinya, melainkan dipanaskan dari bawah oleh permukaan daratan dan lautan yang telah menyerap radiasi matahari terlebih dahulu. Oleh karena itu, wilayah dataran rendah dan pesisir memiliki suhu udara yang jauh lebih hangat dibandingkan puncak pegunungan tinggi."
+            ]
+        },
+        tekanan_angin: {
+            title: "3. Tekanan Udara dan Angin",
+            tabActiveClass: "weather-tab py-2 px-2.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-cyan-500 to-teal-500 text-slate-950 shadow col-span-2",
+            simType: "pressure_wind",
+            tools: [
+                {
+                    toolName: "Barometer Aneroid (Pengukur Tekanan Udara)",
+                    toolSourceUrl: "https://fatek.umsu.ac.id/alat-pengukur-tekanan-udara/",
+                    toolSourceLabel: "Sumber: Fakultas Teknik UMSU",
+                    toolImgUrl: "https://fatek.umsu.ac.id/wp-content/uploads/2023/08/alat-pengukur-udara.jpg",
+                    fallbackType: "barometer",
+                    toolDesc: "Instrumen mekanik kapsul logam hampa udara untuk mengukur besarnya tekanan berat kolom atmosfer dalam satuan milibar (mb) atau hektopaskal (hPa)."
+                },
+                {
+                    toolName: "Anemometer 0,5 m BMKG (Pengukur Angin)",
+                    toolSourceUrl: "https://staklim-sumsel.bmkg.go.id/anemometer-0-5-m/",
+                    toolSourceLabel: "Sumber: BMKG Staklim Sumsel",
+                    toolImgUrl: "https://staklim-sumsel.bmkg.go.id/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-21-at-10.34.20-768x1024.jpeg",
+                    fallbackType: "anemometer",
+                    toolDesc: "Anemometer mangkuk berputar pada ketinggian standar 0,5 meter yang mengukur kecepatan hembusan angin di permukaan secara presisi."
+                }
+            ],
+            paragraphs: [
+                "Tekanan udara adalah gaya berat kolom udara yang menekan setiap satuan luas permukaan Bumi akibat tarikan gravitasi, dengan nilai normal di permukaan laut sebesar 1.013,25 milibar. Sementara itu, angin merupakan massa udara yang bergerak secara horizontal dari daerah bertekanan udara tinggi menuju daerah bertekanan udara rendah. Semakin besar selisih tekanan antara dua wilayah yang berdekatan, semakin kencang pula kecepatan angin yang berhembus.",
+                "Banyak siswa sering mengalami miskonsepsi dengan mengira udara panas memiliki tekanan tinggi. Di atmosfer terbuka, hubungan suhu dan tekanan udara justru berbanding terbalik: ketika udara dipanaskan hingga bersuhu tinggi, molekul gas memuai, menjadi ringan, dan bergerak naik ke atas sehingga meninggalkan pusat tekanan udara rendah di permukaan. Sebaliknya, udara bersuhu dingin akan menyusut, memadat, dan turun menekan permukaan sehingga membentuk pusat tekanan udara tinggi. Karena itulah pada siang hari angin bertiup dari laut yang dingin bertekanan tinggi menuju daratan yang panas bertekanan rendah sebagai angin laut, sedangkan pada malam hari arahnya berbalik menjadi angin darat."
+            ]
+        },
+        kelembapan: {
+            title: "4. Kelembapan Udara (Lengas Udara)",
+            tabActiveClass: "weather-tab py-2 px-2.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow",
+            simType: "humidity",
+            tools: [
+                {
+                    toolName: "Higrometer (Pengukur Kelembapan Udara)",
+                    toolSourceUrl: "https://image.jualalatlab.com/s3/webp/co4477/personalwebsite/featuredpost/9ea3d4a2-3a25-405d-8c35-9accabfc8f25.png",
+                    toolSourceLabel: "Sumber: JualAlatLab",
+                    toolImgUrl: "https://image.jualalatlab.com/s3/webp/co4477/personalwebsite/featuredpost/9ea3d4a2-3a25-405d-8c35-9accabfc8f25.png",
+                    fallbackType: "hygrometer",
+                    toolDesc: "Alat pengukur persentase kelembapan relatif uap air di udara untuk memprediksi titik embun serta potensi pembentukan awan."
+                }
+            ],
+            paragraphs: [
+                "Kelembapan udara menunjukkan banyaknya kandungan uap air yang tersimpan di dalam massa udara hasil penguapan perairan laut, sungai, danau, serta transpirasi tumbuhan. Kelembapan mutlak mengukur berat uap air dalam setiap satu meter kubik udara, sedangkan kelembapan relatif menyatakan perbandingan persentase antara jumlah uap air yang ada saat ini dengan batas maksimum uap air yang mampu ditampung udara pada suhu tersebut.",
+                "Udara yang hangat mampu menampung uap air jauh lebih banyak dibandingkan udara dingin. Apabila massa udara lembap terus mendingin hingga kelembapan relatifnya mencapai seratus persen atau titik jenuh, uap air akan mengalami pengembunan (kondensasi) berubah menjadi embun pagi, kabut tipis, maupun gumpalan awan di langit."
+            ]
+        },
+        hujan: {
+            title: "5. Curah Hujan (Presipitasi)",
+            tabActiveClass: "weather-tab py-2 px-2.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow",
+            simType: "rain",
+            tools: [
+                {
+                    toolName: "Ombrometer (Penakar Hujan Observatorium BMKG)",
+                    toolSourceUrl: "https://staklim-sumsel.bmkg.go.id/penakar-hujan-observatorium/",
+                    toolSourceLabel: "Sumber: BMKG Staklim Sumsel",
+                    toolImgUrl: "https://staklim-sumsel.bmkg.go.id/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-26-at-10.16.00-AM-1-1-768x1024.jpeg",
+                    fallbackType: "ombrometer",
+                    toolDesc: "Tabung silinder standar observatorium BMKG untuk menampung dan mengukur ketinggian air hujan yang jatuh di permukaan dalam satuan milimeter (mm)."
+                }
+            ],
+            paragraphs: [
+                "Curah hujan atau presipitasi adalah peristiwa jatuhnya butiran air dari awan ke permukaan Bumi setelah titik-titik air di dalam awan saling bergabung menjadi terlalu berat untuk ditahan oleh arus udara naik. Berdasarkan proses pengangkatan massa udara yang memicu kondensasi, hujan dibedakan menjadi hujan konvektif atau zenital akibat pemanasan intensif di daerah tropis, hujan orografis saat angin lembap dipaksa mendaki lereng pegunungan, serta hujan frontal akibat pertemuan massa udara panas dan dingin.",
+                "Indonesia memiliki curah hujan tahunan yang tinggi karena dilalui garis khatulistiwa dan dikelilingi perairan hangat yang terus memasok uap air ke atmosfer. Hujan menyuburkan lahan pertanian dan mengisi cadangan air tanah, meski curah hujan ekstrem pada wilayah dengan resapan air yang buruk dapat memicu banjir dan tanah longsor."
+            ]
+        }
+    };
+
+    /* Generator Fallback SVG Ilustratif Rapi Jika Gambar Eksternal Diblokir Jaringan */
+    function getInstrumentFallbackSVG(type, title) {
+        const icons = {
+            campbell: `<circle cx="160" cy="62" r="26" fill="#38bdf8" opacity="0.35" stroke="#7dd3fc" stroke-width="2.5"/><path d="M 125 82 Q 160 112 195 82" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><rect x="135" y="96" width="50" height="14" rx="4" fill="#475569"/>`,
+            thermometer: `<rect x="128" y="22" width="64" height="86" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/><rect x="138" y="34" width="44" height="36" rx="6" fill="#0f172a"/><text x="160" y="57" fill="#38bdf8" font-size="14" font-weight="bold" text-anchor="middle">28.5°C</text><circle cx="160" cy="88" r="6" fill="#94a3b8"/>`,
+            barometer: `<circle cx="160" cy="64" r="38" fill="#fef3c7" stroke="#d97706" stroke-width="4"/><line x1="160" y1="64" x2="180" y2="44" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="64" r="4" fill="#1e293b"/><text x="160" y="86" fill="#78350f" font-size="8" font-weight="bold" text-anchor="middle">1013 hPa</text>`,
+            anemometer: `<line x1="160" y1="36" x2="160" y2="106" stroke="#94a3b8" stroke-width="4"/><line x1="122" y1="44" x2="198" y2="44" stroke="#cbd5e1" stroke-width="3"/><circle cx="122" cy="44" r="9" fill="#38bdf8"/><circle cx="198" cy="44" r="9" fill="#0284c7"/><rect x="142" y="102" width="36" height="8" rx="3" fill="#475569"/>`,
+            hygrometer: `<circle cx="160" cy="64" r="38" fill="#e0e7ff" stroke="#6366f1" stroke-width="4"/><line x1="160" y1="64" x2="142" y2="42" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="64" r="4" fill="#1e1b4b"/><text x="160" y="86" fill="#312e81" font-size="8" font-weight="bold" text-anchor="middle">RH 78%</text>`,
+            ombrometer: `<rect x="142" y="28" width="36" height="74" rx="4" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/><polygon points="138,28 182,28 174,44 146,44" fill="#64748b"/><rect x="155" y="102" width="10" height="12" fill="#475569"/>`
+        };
+        const svgContent = icons[type] || icons.ombrometer;
+        const rawSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 135"><rect width="320" height="135" fill="#0f172a"/>${svgContent}<text x="160" y="126" fill="#94a3b8" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">${title}</text></svg>`;
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(rawSvg)}`;
+    }
+
+    function selectWeatherElement(key) {
+        const data = weatherElementsData[key];
+        if (!data) return;
+
+        document.querySelectorAll('.weather-tab').forEach(btn => {
+            if (btn.id === 'btn-weather-tekanan_angin') {
+                btn.className = "weather-tab py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 col-span-2 transition";
+            } else {
+                btn.className = "weather-tab py-2 px-2.5 rounded-xl text-[11px] font-semibold bg-slate-800/90 text-slate-300 border border-slate-700 transition";
+            }
+        });
+        const activeBtn = document.getElementById(`btn-weather-${key}`);
+        if (activeBtn) activeBtn.className = data.tabActiveClass;
+
+        let interactiveSimHTML = "";
+
+        if (data.simType === "sun") {
+            interactiveSimHTML = `
+                <div class="glass-card p-3.5 space-y-2.5 border border-amber-400/35">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-300">☀️ Simulasi Sudut Datang Sinar Matahari</span>
+                        <span id="sun-time-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 text-[10px] font-bold">Siang (Tegak)</span>
+                    </div>
+                    <div class="bg-slate-950/90 rounded-xl p-2 border border-slate-800">
+                        <svg id="sun-sim-svg" viewBox="0 0 300 135" class="w-full h-32" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="108" width="300" height="27" fill="#1e293b"/>
+                            <line x1="0" y1="108" x2="300" y2="108" stroke="#22c55e" stroke-width="2.5"/>
+                            <ellipse id="heat-zone" cx="150" cy="108" rx="28" ry="5" fill="#f97316" opacity="0.9"/>
+                            <polygon id="sun-beam" points="135,34 165,34 176,108 124,108" fill="rgba(251, 191, 36, 0.28)" class="sun-ray"/>
+                            <g id="sun-orb" transform="translate(150, 28)">
+                                <circle cx="0" cy="0" r="14" fill="#fbbf24"/>
+                                <circle cx="0" cy="0" r="19" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+                            </g>
+                            <text id="sun-impact-text" x="150" y="125" fill="#fde047" font-size="9" font-weight="bold" text-anchor="middle">
+                                Energi Terkonsentrasi Sempit → Suhu Sangat Panas (34°C)
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="updateSunSimulation('pagi')" class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-amber-500/20 border border-amber-400/30 text-[10px] font-bold text-amber-200">🌅 Pagi</button>
+                        <button onclick="updateSunSimulation('siang')" class="py-1.5 px-2 rounded-lg bg-amber-500/30 border border-amber-400 text-[10px] font-bold text-white">☀️ Siang</button>
+                        <button onclick="updateSunSimulation('sore')" class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-amber-500/20 border border-amber-400/30 text-[10px] font-bold text-amber-200">🌇 Sore</button>
+                    </div>
+                </div>
+            `;
+        } else if (data.simType === "temp") {
+            interactiveSimHTML = `
+                <div class="glass-card p-3.5 space-y-2.5 border border-rose-400/35">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-rose-300">🌡️ Animasi Partikel Udara</span>
+                        <span id="temp-sim-badge" class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 text-[10px] font-bold">Suhu Tinggi (35°C)</span>
+                    </div>
+                    <div class="bg-slate-950/90 rounded-xl p-2 border border-slate-800">
+                        <svg id="temp-sim-svg" viewBox="0 0 300 125" class="w-full h-28" xmlns="http://www.w3.org/2000/svg">
+                            <rect id="temp-chamber" x="20" y="12" width="260" height="86" rx="14" fill="rgba(244, 63, 94, 0.14)" stroke="#fb7185" stroke-width="1.5"/>
+                            <g id="temp-particles-group"></g>
+                            <text id="temp-sim-caption" x="150" y="114" fill="#fda4af" font-size="9" font-weight="bold" text-anchor="middle">
+                                Suhu Tinggi: Partikel Memuai & Bergerak Cepat
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="updateTempSimulation('tinggi')" class="py-1.5 px-3 rounded-lg bg-rose-500/30 border border-rose-400 text-[11px] font-bold text-white">🔥 Suhu Tinggi (Memuai)</button>
+                        <button onclick="updateTempSimulation('rendah')" class="py-1.5 px-3 rounded-lg bg-slate-800 border border-sky-400/40 text-[11px] font-bold text-sky-200">❄️ Suhu Rendah (Menyusut)</button>
+                    </div>
+                </div>
+            `;
+        } else if (data.simType === "pressure_wind") {
+            interactiveSimHTML = `
+                <div class="glass-card p-3.5 space-y-2.5 border border-teal-400/35">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-teal-300">🧭💨 Simulasi Tekanan Tinggi (H) → Rendah (L)</span>
+                        <span id="wind-sim-badge" class="px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-200 text-[10px] font-bold">Siang (Angin Laut)</span>
+                    </div>
+                    <div class="bg-slate-950/90 rounded-xl p-2 border border-slate-800">
+                        <svg viewBox="0 0 300 135" class="w-full h-32" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="95" width="145" height="40" fill="#0284c7"/>
+                            <path d="M145 95 L175 80 L300 80 L300 135 L145 135 Z" fill="#15803d"/>
+                            <text id="wind-sea-label" x="72" y="110" fill="#ffffff" font-size="8.5" font-weight="bold" text-anchor="middle">LAUT (Suhu Dingin)</text>
+                            <text id="wind-sea-press" x="72" y="123" fill="#bae6fd" font-size="8.5" font-weight="bold" text-anchor="middle">TEKANAN TINGGI (H)</text>
+                            <text id="wind-land-label" x="230" y="98" fill="#ffffff" font-size="8.5" font-weight="bold" text-anchor="middle">DARAT (Suhu Panas)</text>
+                            <text id="wind-land-press" x="230" y="112" fill="#fde047" font-size="8.5" font-weight="bold" text-anchor="middle">TEKANAN RENDAH (L)</text>
+                            <!-- Aliran Vertikal & Horizontal Angin -->
+                            <g id="wind-flow-group">
+                                <path d="M 45 25 L 45 78" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 2"/>
+                                <polygon points="45,84 41,76 49,76" fill="#38bdf8"/>
+                                <path d="M 245 72 L 245 22" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 2"/>
+                                <polygon points="245,16 241,24 249,24" fill="#fbbf24"/>
+                                <path d="M 85 66 L 205 66" stroke="#38bdf8" stroke-width="3.5"/>
+                                <polygon points="213,66 202,60 202,72" fill="#38bdf8"/>
+                                <text x="148" y="56" fill="#7dd3fc" font-size="8.5" font-weight="bold" text-anchor="middle">ANGIN LAUT (H → L)</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="updateWindSimulation('siang')" class="py-1.5 px-3 rounded-lg bg-teal-500/30 border border-teal-400 text-[11px] font-bold text-white">☀️ Siang (Angin Laut)</button>
+                        <button onclick="updateWindSimulation('malam')" class="py-1.5 px-3 rounded-lg bg-slate-800 border border-indigo-400/40 text-[11px] font-bold text-indigo-200">🌙 Malam (Angin Darat)</button>
+                    </div>
+                </div>
+            `;
+        } else if (data.simType === "humidity") {
+            interactiveSimHTML = `
+                <div class="glass-card p-3.5 space-y-2.5 border border-indigo-400/35">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-indigo-300">💧 Simulasi Kepadatan Uap Air</span>
+                        <span id="hum-sim-badge" class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">Lembap (90%)</span>
+                    </div>
+                    <div class="bg-slate-950/90 rounded-xl p-2 border border-slate-800">
+                        <svg viewBox="0 0 300 120" class="w-full h-28" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="12" width="260" height="82" rx="14" fill="rgba(99, 102, 241, 0.14)" stroke="#818cf8" stroke-width="1.5"/>
+                            <g id="hum-droplets-group"></g>
+                            <text id="hum-sim-caption" x="150" y="109" fill="#c7d2fe" font-size="9" font-weight="bold" text-anchor="middle">
+                                Udara Lembap (90%) → Molekul Uap Air Padat
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="updateHumiditySimulation('tinggi')" class="py-1.5 px-3 rounded-lg bg-indigo-500/30 border border-indigo-400 text-[11px] font-bold text-white">💧 Udara Lembap (90%)</button>
+                        <button onclick="updateHumiditySimulation('rendah')" class="py-1.5 px-3 rounded-lg bg-slate-800 border border-amber-400/40 text-[11px] font-bold text-amber-200">🏜️ Udara Kering (30%)</button>
+                    </div>
+                </div>
+            `;
+        } else if (data.simType === "rain") {
+            interactiveSimHTML = `
+                <div class="glass-card p-3.5 space-y-2.5 border border-blue-400/35">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-blue-300">🌧️ Simulasi Kondensasi & Hujan</span>
+                        <span id="rain-sim-badge" class="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-200 text-[10px] font-bold">3. Presipitasi</span>
+                    </div>
+                    <div class="bg-slate-950/90 rounded-xl p-2 border border-slate-800">
+                        <svg id="rain-stage-svg" viewBox="0 0 300 125" class="w-full h-28" xmlns="http://www.w3.org/2000/svg"></svg>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="updateRainSimulation('evaporasi')" class="py-1.5 px-1.5 rounded-lg bg-slate-800 border border-cyan-400/30 text-[10px] font-bold text-cyan-200">1. Evaporasi</button>
+                        <button onclick="updateRainSimulation('kondensasi')" class="py-1.5 px-1.5 rounded-lg bg-slate-800 border border-indigo-400/30 text-[10px] font-bold text-indigo-200">2. Kondensasi</button>
+                        <button onclick="updateRainSimulation('presipitasi')" class="py-1.5 px-1.5 rounded-lg bg-blue-500/30 border border-blue-400 text-[10px] font-bold text-white">3. Hujan Turun</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Bangun Kartu Foto Alat Ukur (1 atau 2 alat sesuai unsur cuaca)
+        const toolsHTML = data.tools.map(tool => {
+            const fallbackURI = getInstrumentFallbackSVG(tool.fallbackType, tool.toolName);
+            return `
+                <div class="mt-3 rounded-2xl overflow-hidden border-2 border-cyan-400/40 bg-slate-900/90 shadow-lg">
+                    <div class="px-3 py-2 bg-indigo-950/90 border-b border-indigo-500/30 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-cyan-300">🔬 ${tool.toolName}</span>
+                        <a href="${tool.toolSourceUrl}" target="_blank" rel="noopener noreferrer"
+                           class="text-[9.5px] px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-semibold whitespace-nowrap">
+                            ${tool.toolSourceLabel} ↗
+                        </a>
+                    </div>
+                    <div class="relative bg-slate-950 flex items-center justify-center p-2">
+                        <img src="${tool.toolImgUrl}" alt="${tool.toolName}"
+                             onerror="this.onerror=null; this.src='${fallbackURI}';"
+                             class="w-full max-h-44 object-contain rounded-lg bg-white/95">
+                    </div>
+                    <p class="p-3 text-[11px] leading-relaxed text-slate-200 bg-slate-950/80">
+                        <strong class="text-amber-300">Fungsi Alat:</strong> ${tool.toolDesc}
+                    </p>
+                </div>
+            `;
+        }).join('');
+
+        const container = document.getElementById('weather-detail-container');
+        container.innerHTML = `
+            <div class="glass-card-purple p-4 space-y-3">
+                <h3 class="text-base font-extrabold text-white">${data.title}</h3>
+
+                ${interactiveSimHTML}
+
+                <div class="space-y-2.5 text-xs leading-relaxed text-slate-100 text-justify">
+                    ${data.paragraphs.map(p => `<p>${p}</p>`).join('')}
+                </div>
+
+                ${toolsHTML}
+            </div>
+        `;
+
+        if (data.simType === "temp") updateTempSimulation('tinggi');
+        if (data.simType === "humidity") updateHumiditySimulation('tinggi');
+        if (data.simType === "rain") updateRainSimulation('presipitasi');
+    }
+
+    function updateSunSimulation(timeOfDay) {
+        const sunOrb = document.getElementById('sun-orb');
+        const sunBeam = document.getElementById('sun-beam');
+        const heatZone = document.getElementById('heat-zone');
+        const impactText = document.getElementById('sun-impact-text');
+        const badge = document.getElementById('sun-time-badge');
+        if (!sunOrb) return;
+
+        if (timeOfDay === 'pagi') {
+            sunOrb.setAttribute('transform', 'translate(45, 58)');
+            sunBeam.setAttribute('points', '35,68 58,52 215,108 115,108');
+            heatZone.setAttribute('cx', '165');
+            heatZone.setAttribute('rx', '52');
+            heatZone.setAttribute('fill', '#fbbf24');
+            badge.textContent = "Pagi (Condong)";
+            impactText.textContent = "Sinar Miring & Luas → Energi Tersebar, Suhu Sejuk (24°C)";
+        } else if (timeOfDay === 'siang') {
+            sunOrb.setAttribute('transform', 'translate(150, 28)');
+            sunBeam.setAttribute('points', '135,34 165,34 176,108 124,108');
+            heatZone.setAttribute('cx', '150');
+            heatZone.setAttribute('rx', '28');
+            heatZone.setAttribute('fill', '#f97316');
+            badge.textContent = "Siang (Tegak)";
+            impactText.textContent = "Energi Terkonsentrasi Sempit → Suhu Sangat Panas (34°C)";
+        } else if (timeOfDay === 'sore') {
+            sunOrb.setAttribute('transform', 'translate(255, 58)');
+            sunBeam.setAttribute('points', '242,52 265,68 185,108 85,108');
+            heatZone.setAttribute('cx', '135');
+            heatZone.setAttribute('rx', '52');
+            heatZone.setAttribute('fill', '#fb923c');
+            badge.textContent = "Sore (Condong)";
+            impactText.textContent = "Sinar Miring & Atmosfer Tebal → Suhu Menurun (27°C)";
+        }
+    }
+
+    function updateTempSimulation(mode) {
+        const group = document.getElementById('temp-particles-group');
+        const chamber = document.getElementById('temp-chamber');
+        const badge = document.getElementById('temp-sim-badge');
+        const caption = document.getElementById('temp-sim-caption');
+        if (!group) return;
+
+        let html = "";
+        if (mode === 'tinggi') {
+            chamber.setAttribute('fill', 'rgba(244, 63, 94, 0.16)');
+            chamber.setAttribute('stroke', '#fb7185');
+            badge.textContent = "Suhu Tinggi (35°C)";
+            caption.textContent = "Suhu Tinggi: Partikel Memuai, Bergerak Cepat & Renggang";
+            const coords = [[55,32],[120,25],[195,30],[250,42],[75,75],[155,62],[225,78],[115,82]];
+            coords.forEach(([x, y]) => {
+                html += `<g class="particle-fast"><circle cx="${x}" cy="${y}" r="5.5" fill="#fb7185"/>
+                         <path d="M ${x+7} ${y-4} L ${x+15} ${y-8}" stroke="#fda4af" stroke-width="1.5"/></g>`;
+            });
+        } else {
+            chamber.setAttribute('fill', 'rgba(56, 189, 248, 0.16)');
+            chamber.setAttribute('stroke', '#38bdf8');
+            badge.textContent = "Suhu Rendah (12°C)";
+            caption.textContent = "Suhu Rendah: Partikel Menyusut, Merapat & Lebih Padat";
+            const coords = [[115,44],[132,44],[149,44],[166,44],[183,44],[123,62],[140,62],[157,62],[174,62],[132,78],[149,78],[166,78]];
+            coords.forEach(([x, y]) => {
+                html += `<circle cx="${x}" cy="${y}" r="5.5" fill="#38bdf8"/>`;
+            });
+        }
+        group.innerHTML = html;
+    }
+
+    function updateWindSimulation(time) {
+        const badge = document.getElementById('wind-sim-badge');
+        const seaLabel = document.getElementById('wind-sea-label');
+        const seaPress = document.getElementById('wind-sea-press');
+        const landLabel = document.getElementById('wind-land-label');
+        const landPress = document.getElementById('wind-land-press');
+        const flowGroup = document.getElementById('wind-flow-group');
+        if (!badge) return;
+
+        if (time === 'siang') {
+            badge.textContent = "Siang (Angin Laut)";
+            seaLabel.textContent = "LAUT (Suhu Dingin)";
+            seaPress.textContent = "TEKANAN TINGGI (H)";
+            landLabel.textContent = "DARAT (Suhu Panas)";
+            landPress.textContent = "TEKANAN RENDAH (L)";
+            flowGroup.innerHTML = `
+                <path d="M 45 25 L 45 78" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 2"/>
+                <polygon points="45,84 41,76 49,76" fill="#38bdf8"/>
+                <path d="M 245 72 L 245 22" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 2"/>
+                <polygon points="245,16 241,24 249,24" fill="#fbbf24"/>
+                <path d="M 85 66 L 205 66" stroke="#38bdf8" stroke-width="3.5"/>
+                <polygon points="213,66 202,60 202,72" fill="#38bdf8"/>
+                <text x="148" y="56" fill="#7dd3fc" font-size="8.5" font-weight="bold" text-anchor="middle">ANGIN LAUT (H → L)</text>
+            `;
+        } else {
+            badge.textContent = "Malam (Angin Darat)";
+            seaLabel.textContent = "LAUT (Suhu Hangat)";
+            seaPress.textContent = "TEKANAN RENDAH (L)";
+            landLabel.textContent = "DARAT (Suhu Dingin)";
+            landPress.textContent = "TEKANAN TINGGI (H)";
+            flowGroup.innerHTML = `
+                <path d="M 45 78 L 45 25" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 2"/>
+                <polygon points="45,18 41,26 49,26" fill="#fbbf24"/>
+                <path d="M 245 22 L 245 72" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 2"/>
+                <polygon points="245,78 241,70 249,70" fill="#38bdf8"/>
+                <path d="M 213 66 L 93 66" stroke="#fbbf24" stroke-width="3.5"/>
+                <polygon points="85,66 96,60 96,72" fill="#fbbf24"/>
+                <text x="148" y="56" fill="#fde047" font-size="8.5" font-weight="bold" text-anchor="middle">ANGIN DARAT (H → L)</text>
+            `;
+        }
+    }
+
+    function updateHumiditySimulation(level) {
+        const group = document.getElementById('hum-droplets-group');
+        const badge = document.getElementById('hum-sim-badge');
+        const caption = document.getElementById('hum-sim-caption');
+        if (!group) return;
+
+        let html = "";
+        if (level === 'tinggi') {
+            badge.textContent = "Lembap (90%)";
+            caption.textContent = "Udara Lembap (90%) → Molekul Uap Air Padat & Jenuh";
+            const drops = [[50,30],[85,55],[115,28],[145,65],[175,34],[205,60],[235,32],[255,68],[70,74],[190,76]];
+            drops.forEach(([x, y]) => {
+                html += `<circle cx="${x}" cy="${y}" r="5" fill="#38bdf8"/><text x="${x}" y="${y-7}" fill="#bae6fd" font-size="6.5" text-anchor="middle">H₂O</text>`;
+            });
+        } else {
+            badge.textContent = "Kering (30%)";
+            caption.textContent = "Udara Kering (30%) → Molekul Uap Air Sedikit & Jarang";
+            const drops = [[80,48],[165,38],[230,62]];
+            drops.forEach(([x, y]) => {
+                html += `<circle cx="${x}" cy="${y}" r="5" fill="#fbbf24"/><text x="${x}" y="${y-7}" fill="#fde047" font-size="6.5" text-anchor="middle">H₂O</text>`;
+            });
+        }
+        group.innerHTML = html;
+    }
+
+    function updateRainSimulation(stage) {
+        const svg = document.getElementById('rain-stage-svg');
+        const badge = document.getElementById('rain-sim-badge');
+        if (!svg) return;
+
+        if (stage === 'evaporasi') {
+            badge.textContent = "1. Evaporasi";
+            svg.innerHTML = `
+                <rect x="0" y="92" width="300" height="33" fill="#0284c7"/>
+                <circle cx="255" cy="25" r="15" fill="#fbbf24"/>
+                <path d="M 80 86 L 80 35" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <polygon points="80,28 75,37 85,37" fill="#7dd3fc"/>
+                <path d="M 150 86 L 150 35" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="4 3"/>
+                <polygon points="150,28 145,37 155,37" fill="#7dd3fc"/>
+                <text x="150" y="112" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">Panas Matahari Menguapkan Air Laut ke Udara</text>
+            `;
+        } else if (stage === 'kondensasi') {
+            badge.textContent = "2. Kondensasi";
+            svg.innerHTML = `
+                <rect x="0" y="96" width="300" height="29" fill="#1e293b"/>
+                <g transform="translate(150, 44)">
+                    <ellipse cx="-25" cy="4" rx="28" ry="14" fill="#cbd5e1"/>
+                    <ellipse cx="10" cy="-2" rx="34" ry="18" fill="#f8fafc"/>
+                    <ellipse cx="42" cy="5" rx="26" ry="13" fill="#94a3b8"/>
+                </g>
+                <text x="150" y="114" fill="#e0e7ff" font-size="9" font-weight="bold" text-anchor="middle">Uap Air Mendingin di Ketinggian & Mengembun Jadi Awan</text>
+            `;
+        } else {
+            badge.textContent = "3. Hujan Turun";
+            svg.innerHTML = `
+                <rect x="0" y="96" width="300" height="29" fill="#15803d"/>
+                <g transform="translate(150, 32)">
+                    <ellipse cx="-20" cy="4" rx="32" ry="14" fill="#64748b"/>
+                    <ellipse cx="18" cy="0" rx="36" ry="16" fill="#475569"/>
+                    <line x1="-25" y1="20" x2="-30" y2="45" stroke="#38bdf8" stroke-width="2.2" class="rain-drop"/>
+                    <line x1="0" y1="20" x2="-5" y2="45" stroke="#38bdf8" stroke-width="2.2" class="rain-drop"/>
+                    <line x1="25" y1="20" x2="20" y2="45" stroke="#38bdf8" stroke-width="2.2" class="rain-drop"/>
+                </g>
+                <text x="150" y="114" fill="#bae6fd" font-size="9" font-weight="bold" text-anchor="middle">Butiran Awan Jenuh & Berat Jatuh Sebagai Hujan</text>
+            `;
+        }
+    }
+
+    /* =========================================================================
+       5. SIMULASI INTERAKTIF EL NIÑO & LA NIÑA (SLIDE 4)
+       ========================================================================= */
+    const NOAA = 'https://content-drupal.climate.gov/sites/default/files/2021-10/';
+    const ENSO_IMG = {
+        normal: { url: NOAA + 'WalkerNeutral_610_0.jpg',  cap: 'Kondisi normal: angin pasat mendorong air hangat ke Pasifik barat (Indonesia).' },
+        elnino: { url: NOAA + 'WalkerElNino_2colorSSTA_610_0.jpg', cap: 'El Niño: air hangat bergeser ke Pasifik tengah-timur, hujan di Indonesia berkurang.' },
+        lanina: { url: 'https://gaw-bariri.bmkg.go.id/images/GAW-sarium/photo6091588645069892207.png', cap: 'La Niña: air hangat menumpuk di sekitar Indonesia, hujan meningkat.' }
+    };
+    function setEnsoMode(mode) {
+        setEnsoModeCore(mode);
+        const d = ENSO_IMG[mode]; if (!d) return;
+        document.getElementById('enso-photo-wrap').innerHTML = `<img src="${d.url}" alt="${mode}" referrerpolicy="no-referrer" class="w-full object-contain"
+            onerror="document.getElementById('enso-photo-wrap').classList.add('hidden');document.getElementById('enso-svg-wrap').classList.remove('hidden')">
+            <p class="px-3 py-1.5 text-[10px] text-slate-700 bg-slate-100">🖼️ ${d.cap} <span class="text-slate-500">(NOAA Climate.gov)</span></p>`;
+        document.getElementById('enso-photo-wrap').classList.remove('hidden');
+        document.getElementById('enso-svg-wrap').classList.add('hidden');
+    }
+    function setEnsoModeCore(mode) {
+        const badge = document.getElementById('enso-status-badge');
+        const warmPool = document.getElementById('enso-warm-pool');
+        const poolLabel = document.getElementById('enso-pool-label');
+        const eastSst = document.getElementById('enso-east-sst');
+        const eastLabel = document.getElementById('enso-east-label');
+        const windArrows = document.getElementById('enso-wind-arrows');
+        const rainClouds = document.getElementById('enso-rain-clouds');
+        const narrativeBox = document.getElementById('enso-narrative-box');
+
+        document.getElementById('btn-enso-normal').className = "py-2 px-1.5 rounded-xl text-[10.5px] font-semibold bg-slate-800 text-emerald-200 border border-emerald-500/30 transition";
+        document.getElementById('btn-enso-elnino').className = "py-2 px-1.5 rounded-xl text-[10.5px] font-semibold bg-slate-800 text-amber-200 border border-amber-500/30 transition";
+        document.getElementById('btn-enso-lanina').className = "py-2 px-1.5 rounded-xl text-[10.5px] font-semibold bg-slate-800 text-sky-200 border border-sky-500/30 transition";
+
+        if (mode === 'normal') {
+            document.getElementById('btn-enso-normal').className = "py-2 px-1.5 rounded-xl text-[10.5px] font-bold bg-emerald-500 text-slate-950 shadow transition";
+            badge.textContent = "Kondisi Normal";
+            badge.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold";
+            warmPool.setAttribute('cx', '95');
+            warmPool.setAttribute('rx', '68');
+            poolLabel.setAttribute('x', '95');
+            poolLabel.textContent = "Air Laut Hangat";
+            eastSst.setAttribute('cx', '235');
+            eastSst.setAttribute('fill', '#0284c7');
+            eastLabel.setAttribute('x', '235');
+            eastLabel.textContent = "Air Dingin";
+            rainClouds.setAttribute('transform', 'translate(46, 36)');
+            windArrows.innerHTML = `
+                <path d="M 250 64 L 125 64" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 3"/>
+                <polygon points="118,64 128,59 128,69" fill="#38bdf8"/>
+                <text x="188" y="56" fill="#7dd3fc" font-size="8" font-weight="bold" text-anchor="middle">Angin Pasat Timur → Barat</text>
+            `;
+            narrativeBox.innerHTML = `<strong class="text-emerald-300">Kondisi Normal:</strong> Angin pasat bertiup stabil dari Samudra Pasifik timur menuju barat, menjaga air laut hangat berkumpul di perairan Indonesia sehingga pertumbuhan awan hujan dan musim berlangsung seimbang.`;
+        } else if (mode === 'elnino') {
+            document.getElementById('btn-enso-elnino').className = "py-2 px-1.5 rounded-xl text-[10.5px] font-bold bg-amber-500 text-slate-950 shadow transition";
+            badge.textContent = "El Niño (Kemarau Kering)";
+            badge.className = "px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold";
+            warmPool.setAttribute('cx', '205');
+            warmPool.setAttribute('rx', '76');
+            poolLabel.setAttribute('x', '205');
+            poolLabel.textContent = "Air Hangat Bergeser ke Timur";
+            eastSst.setAttribute('cx', '88');
+            eastSst.setAttribute('fill', '#0ea5e9');
+            eastLabel.setAttribute('x', '88');
+            eastLabel.textContent = "Laut Lebih Dingin";
+            rainClouds.setAttribute('transform', 'translate(215, 36)');
+            windArrows.innerHTML = `
+                <path d="M 110 64 L 220 64" stroke="#f97316" stroke-width="3" stroke-dasharray="5 3"/>
+                <polygon points="228,64 218,59 218,69" fill="#f97316"/>
+                <text x="165" y="56" fill="#fdba74" font-size="8" font-weight="bold" text-anchor="middle">Angin Pasat Melemah / Berbalik</text>
+            `;
+            narrativeBox.innerHTML = `<strong class="text-amber-300">El Niño:</strong> Angin pasat melemah sehingga massa air laut hangat dan pusat awan hujan bergeser menjauhi Indonesia ke Pasifik tengah dan timur. Suhu muka laut Indonesia menjadi lebih dingin sehingga memicu berkurangnya curah hujan, kemarau panjang, dan kekeringan di Indonesia.`;
+        } else if (mode === 'lanina') {
+            document.getElementById('btn-enso-lanina').className = "py-2 px-1.5 rounded-xl text-[10.5px] font-bold bg-sky-400 text-slate-950 shadow transition";
+            badge.textContent = "La Niña (Hujan Tinggi)";
+            badge.className = "px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[10px] font-bold";
+            warmPool.setAttribute('cx', '78');
+            warmPool.setAttribute('rx', '74');
+            poolLabel.setAttribute('x', '78');
+            poolLabel.textContent = "Air Sangat Hangat Menumpuk";
+            eastSst.setAttribute('cx', '235');
+            eastSst.setAttribute('fill', '#0369a1');
+            eastLabel.setAttribute('x', '235');
+            eastLabel.textContent = "Air Sangat Dingin";
+            rainClouds.setAttribute('transform', 'translate(42, 34) scale(1.18)');
+            windArrows.innerHTML = `
+                <path d="M 262 64 L 112 64" stroke="#38bdf8" stroke-width="4.5"/>
+                <polygon points="103,64 115,57 115,71" fill="#38bdf8"/>
+                <text x="186" y="55" fill="#bae6fd" font-size="8" font-weight="bold" text-anchor="middle">Angin Pasat Menguat Kencang!</text>
+            `;
+            narrativeBox.innerHTML = `<strong class="text-sky-300">La Niña:</strong> Angin pasat dari timur ke barat menguat tajam dan mendorong penumpukan air laut hangat di wilayah Indonesia. Penguapan meningkat pesat sehingga pembentukan awan hujan sangat intensif dan mendatangkan curah hujan tinggi beserta risiko banjir dan longsor di Indonesia.`;
+        }
+    }
+
+    /* =========================================================================
+       6. GAME LINTAS ATMOSFER (10 SOAL PILIHAN GANDA A-E, TANPA EVALUASI AKHIR)
+       ========================================================================= */
+    const quizQuestions = [
+        // Lapisan 1: Troposfer
+        {
+            layer: "1. Troposfer",
+            question: "Suhu udara di daerah pantai tercatat sebesar 28°C. Jika seorang pendaki naik ke gunung dengan ketinggian 2.500 meter di atas permukaan laut, berapakah suhu udara di puncak gunung tersebut berdasarkan gradien termis?",
+            options: [
+                "A. 10°C",
+                "B. 13°C",
+                "C. 18°C",
+                "D. 23°C",
+                "E. 43°C"
+            ],
+            correctIndex: 1
+        },
+        {
+            layer: "1. Troposfer",
+            question: "Mengapa hampir seluruh peristiwa cuaca seperti awan hujan, kilat petir, dan angin terjadi di lapisan troposfer?",
+            options: [
+                "A. Troposfer memiliki suhu paling panas hingga 1.500°C",
+                "B. Hampir seluruh uap air dan 80% massa udara terkumpul di troposfer",
+                "C. Lapisan troposfer berada di atas lapisan ozon",
+                "D. Gaya gravitasi Bumi tidak bekerja pada lapisan troposfer",
+                "E. Troposfer memantulkan gelombang radio jarak jauh"
+            ],
+            correctIndex: 1
+        },
+
+        // Lapisan 2: Stratosfer
+        {
+            layer: "2. Stratosfer",
+            question: "Alasan utama pesawat jet jarak jauh terbang stabil di bagian bawah lapisan stratosfer adalah...",
+            options: [
+                "A. Terdapat banyak awan kumulonimbus penambah daya angkat",
+                "B. Udara sangat tenang, kering, dan bebas dari badai cuaca",
+                "C. Kadar oksigen di stratosfer paling padat di seluruh atmosfer",
+                "D. Suhu udara turun hingga minus sembilan puluh derajat",
+                "E. Tidak ada pengaruh radiasi matahari sama sekali"
+            ],
+            correctIndex: 1
+        },
+        {
+            layer: "2. Stratosfer",
+            question: "Fungsi utama lapisan ozon (O₃) yang terdapat di dalam stratosfer bagi kehidupan di Bumi adalah...",
+            options: [
+                "A. Membakar habis batuan meteoroid dari ruang angkasa",
+                "B. Menghasilkan cahaya aurora di langit kutub",
+                "C. Menyerap dan memantulkan radiasi sinar ultraviolet berbahaya",
+                "D. Memantulkan sinyal siaran radio antarbenua",
+                "E. Menurunkan suhu puncak stratosfer hingga membeku"
+            ],
+            correctIndex: 2
+        },
+
+        // Lapisan 3: Mesosfer
+        {
+            layer: "3. Mesosfer",
+            question: "Batu meteor yang meluncur dari luar angkasa terbakar dan hancur sebelum mencapai tanah karena gesekan udara pada lapisan...",
+            options: [
+                "A. Troposfer",
+                "B. Tropopause",
+                "C. Mesosfer",
+                "D. Termosfer bawah",
+                "E. Litosfer"
+            ],
+            correctIndex: 2
+        },
+        {
+            layer: "3. Mesosfer",
+            question: "Manakah pernyataan yang paling tepat menjelaskan mekanisme terjadinya angin di atmosfer terbuka?",
+            options: [
+                "A. Udara panas memadat sehingga bertekanan tinggi dan mengalir ke daerah dingin",
+                "B. Udara panas memuai dan naik sehingga tekanannya rendah, lalu angin bertiup dari tekanan tinggi ke rendah",
+                "C. Suhu udara tidak memengaruhi tekanan udara di permukaan Bumi",
+                "D. Angin selalu berhembus dari daerah bertekanan rendah menuju tekanan tinggi",
+                "E. Angin laut terjadi pada malam hari saat daratan lebih panas dari laut"
+            ],
+            correctIndex: 1
+        },
+
+        // Lapisan 4: Termosfer
+        {
+            layer: "4. Termosfer",
+            question: "Lapisan bermuatan listrik di dalam termosfer yang bermanfaat memantulkan gelombang radio jarak jauh disebut...",
+            options: [
+                "A. Ozonosfer",
+                "B. Ionosfer",
+                "C. Tropopause",
+                "D. Hidrosfer",
+                "E. Biosfer"
+            ],
+            correctIndex: 1
+        },
+        {
+            layer: "4. Termosfer",
+            question: "Dampak utama fenomena El Niño ketika kolam air hangat Samudra Pasifik bergeser ke timur menjauhi Indonesia adalah...",
+            options: [
+                "A. Curah hujan di Indonesia meningkat drastis sepanjang tahun",
+                "B. Penurunan curah hujan yang memicu kemarau panjang dan kekeringan di Indonesia",
+                "C. Terjadinya badai salju di wilayah pegunungan tropis",
+                "D. Angin pasat timur ke barat bertiup jauh lebih kencang",
+                "E. Naiknya permukaan air laut secara permanen di pesisir"
+            ],
+            correctIndex: 1
+        },
+
+        // Lapisan 5: Eksosfer
+        {
+            layer: "5. Eksosfer",
+            question: "Lapisan atmosfer terluar pada ketinggian di atas 700 km yang menjadi lintasan orbit satelit buatan adalah...",
+            options: [
+                "A. Troposfer",
+                "B. Stratosfer",
+                "C. Mesosfer",
+                "D. Termosfer",
+                "E. Eksosfer"
+            ],
+            correctIndex: 4
+        },
+        {
+            layer: "5. Eksosfer",
+            question: "Gas penyusun atmosfer kering yang memiliki persentase terbesar sekitar 78% adalah...",
+            options: [
+                "A. Oksigen (O₂)",
+                "B. Nitrogen (N₂)",
+                "C. Argon (Ar)",
+                "D. Karbon Dioksida (CO₂)",
+                "E. Ozon (O₃)"
+            ],
+            correctIndex: 1
+        }
+    ];
+
+    /* =========================================================================
+       ENGINE GAME CANVAS 2D (JARAK ANTAR SOAL NYAMAN & TIDAK TERLALU CEPAT)
+       ========================================================================= */
+    const layerThemes = [
+        { name: "1. Troposfer", bgTop: "#0284c7", bgBottom: "#38bdf8", starAlpha: 0.1 },
+        { name: "2. Stratosfer", bgTop: "#1e3a8a", bgBottom: "#0284c7", starAlpha: 0.3 },
+        { name: "3. Mesosfer", bgTop: "#1e1b4b", bgBottom: "#1d4ed8", starAlpha: 0.55 },
+        { name: "4. Termosfer", bgTop: "#311066", bgBottom: "#1e1b4b", starAlpha: 0.8 },
+        { name: "5. Eksosfer", bgTop: "#050814", bgBottom: "#1e1b4b", starAlpha: 1.0 }
+    ];
+
+    let canvas, ctx;
+    let lastTime = 0;
+    let gameState = {
+        running: false,
+        paused: false,
+        inQuiz: false,
+        score: 0,
+        lives: 3,
+        distance: 0,
+        nextQuizIndex: 0,
+        playerX: 0.5,
+        targetX: 0.5,
+        items: [],
+        particles: [],
+        spawnTimer: 0
+    };
+
+    // Jarak antar pos soal dibuat panjang & nyaman (interval 600 satuan = ~13 detik terbang antar soal)
+    const quizMilestones = [600, 1200, 1800, 2400, 3000, 3600, 4200, 4800, 5400, 6000];
+
+    function startAtmosphereGame() {
+        document.getElementById('game-intro-screen').classList.add('hidden');
+        document.getElementById('game-finish-screen').classList.add('hidden');
+        const arena = document.getElementById('game-arena-screen');
+        arena.classList.remove('hidden');
+        arena.classList.add('flex');
+
+        canvas = document.getElementById('gameCanvas');
+        ctx = canvas.getContext('2d');
+        resizeGameCanvas();
+
+        gameState = {
+            running: true,
+            paused: false,
+            inQuiz: false,
+            score: 0,
+            lives: 3,
+            distance: 0,
+            nextQuizIndex: 0,
+            playerX: 0.5,
+            targetX: 0.5,
+            items: [],
+            particles: [],
+            spawnTimer: 0
+        };
+
+        updateGameHUD();
+        lastTime = performance.now();
+        requestAnimationFrame(gameLoop);
+    }
+
+    function resetAndPlayAgain() {
+        startAtmosphereGame();
+    }
+
+    function resizeGameCanvas() {
+        if (!canvas) return;
+        const wrapper = document.getElementById('canvas-wrapper');
+        canvas.width = wrapper.clientWidth || 360;
+        canvas.height = wrapper.clientHeight || 420;
+    }
+
+    window.addEventListener('resize', resizeGameCanvas);
+
+    function setupGameControls() {
+        const wrapper = document.getElementById('canvas-wrapper');
+        let isDragging = false;
+
+        const updatePointerX = (clientX) => {
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const relX = (clientX - rect.left) / rect.width;
+            gameState.targetX = Math.max(0.1, Math.min(0.9, relX));
+        };
+
+        wrapper.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            updatePointerX(e.clientX);
+        });
+
+        wrapper.addEventListener('pointermove', (e) => {
+            if (isDragging) updatePointerX(e.clientX);
+        });
+
+        window.addEventListener('pointerup', () => {
+            isDragging = false;
+        });
+
+        document.getElementById('btn-move-left').addEventListener('click', () => {
+            gameState.targetX = Math.max(0.1, gameState.targetX - 0.14);
+        });
+        document.getElementById('btn-move-right').addEventListener('click', () => {
+            gameState.targetX = Math.min(0.9, gameState.targetX + 0.14);
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (!gameState.running || gameState.paused) return;
+            if (e.key === 'ArrowLeft') gameState.targetX = Math.max(0.1, gameState.targetX - 0.12);
+            if (e.key === 'ArrowRight') gameState.targetX = Math.min(0.9, gameState.targetX + 0.12);
+        });
+    }
+
+    function getCurrentLayerIndex() {
+        return Math.min(4, Math.floor(gameState.nextQuizIndex / 2));
+    }
+
+    function updateGameHUD() {
+        const layerIdx = getCurrentLayerIndex();
+        document.getElementById('hud-layer').textContent = layerThemes[layerIdx].name;
+        document.getElementById('hud-quiz-count').textContent = `${gameState.nextQuizIndex} / 10`;
+        document.getElementById('hud-score').textContent = `💎 ${gameState.score} | ❤️ ${Math.max(0, gameState.lives)}`;
+    }
+
+    function gameLoop(timestamp) {
+        if (!gameState.running || gameState.paused) return;
+
+        const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+        lastTime = timestamp;
+
+        updateGame(dt);
+        drawGame();
+
+        if (gameState.running && !gameState.paused) {
+            requestAnimationFrame(gameLoop);
+        }
+    }
+
+    function updateGame(dt) {
+        gameState.distance += dt * 45;
+
+        if (gameState.nextQuizIndex < quizQuestions.length &&
+            gameState.distance >= quizMilestones[gameState.nextQuizIndex]) {
+            triggerQuizModal(gameState.nextQuizIndex);
+            return;
+        }
+
+        if (gameState.nextQuizIndex >= quizQuestions.length && gameState.distance >= 6150) {
+            finishGame(true);
+            return;
+        }
+
+        gameState.playerX += (gameState.targetX - gameState.playerX) * Math.min(1, dt * 12);
+
+        gameState.spawnTimer -= dt;
+        if (gameState.spawnTimer <= 0) {
+            gameState.spawnTimer = 0.82;
+            const isLightning = Math.random() < 0.4;
+            gameState.items.push({
+                x: 0.12 + Math.random() * 0.76,
+                y: -30,
+                type: isLightning ? 'lightning' : 'diamond',
+                speed: 145 + getCurrentLayerIndex() * 16 + Math.random() * 30
+            });
+        }
+
+        const playerPxX = gameState.playerX * canvas.width;
+        const playerPxY = canvas.height - 95;
+
+        for (let i = gameState.items.length - 1; i >= 0; i--) {
+            const item = gameState.items[i];
+            item.y += item.speed * dt;
+
+            const itemPxX = item.x * canvas.width;
+            const dist = Math.hypot(playerPxX - itemPxX, playerPxY - item.y);
+
+            if (dist < 34) {
+                if (item.type === 'diamond') {
+                    gameState.score += 10;
+                    spawnBurst(itemPxX, item.y, '#38bdf8');
+                } else {
+                    gameState.lives -= 1;
+                    spawnBurst(itemPxX, item.y, '#facc15');
+                    if (gameState.lives <= 0) {
+                        updateGameHUD();
+                        finishGame(false);
+                        return;
+                    }
+                }
+                updateGameHUD();
+                gameState.items.splice(i, 1);
+                continue;
+            }
+
+            if (item.y > canvas.height + 40) {
+                gameState.items.splice(i, 1);
+            }
+        }
+
+        for (let i = gameState.particles.length - 1; i >= 0; i--) {
+            const p = gameState.particles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.life -= dt * 2.2;
+            if (p.life <= 0) gameState.particles.splice(i, 1);
+        }
+    }
+
+    function spawnBurst(x, y, color) {
+        for (let i = 0; i < 10; i++) {
+            const angle = (Math.PI * 2 * i) / 10;
+            gameState.particles.push({
+                x, y,
+                vx: Math.cos(angle) * 90,
+                vy: Math.sin(angle) * 90,
+                color,
+                life: 1
+            });
+        }
+    }
+
+    function drawGame() {
+        const w = canvas.width;
+        const h = canvas.height;
+        const layerIdx = getCurrentLayerIndex();
+        const theme = layerThemes[layerIdx];
+
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, theme.bgTop);
+        grad.addColorStop(1, theme.bgBottom);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.25 + theme.starAlpha * 0.6})`;
+        for (let i = 0; i < 24; i++) {
+            const sx = ((i * 73) % w);
+            const sy = ((i * 97 + gameState.distance * 2.5) % h);
+            ctx.beginPath();
+            ctx.arc(sx, sy, (i % 2) + 1, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.font = "bold 20px 'Space Grotesk', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(theme.name.toUpperCase(), w / 2, h * 0.42);
+
+        for (const item of gameState.items) {
+            const ix = item.x * w;
+            const iy = item.y;
+
+            if (item.type === 'diamond') {
+                ctx.save();
+                ctx.translate(ix, iy);
+                ctx.fillStyle = "#38bdf8";
+                ctx.strokeStyle = "#ffffff";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, -14);
+                ctx.lineTo(13, 0);
+                ctx.lineTo(0, 14);
+                ctx.lineTo(-13, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            } else {
+                ctx.save();
+                ctx.translate(ix, iy);
+                ctx.fillStyle = "#334155";
+                ctx.beginPath();
+                ctx.arc(-8, -6, 10, 0, Math.PI * 2);
+                ctx.arc(6, -7, 11, 0, Math.PI * 2);
+                ctx.arc(0, -2, 11, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#facc15";
+                ctx.beginPath();
+                ctx.moveTo(2, -2);
+                ctx.lineTo(-7, 9);
+                ctx.lineTo(0, 9);
+                ctx.lineTo(-4, 20);
+                ctx.lineTo(9, 6);
+                ctx.lineTo(2, 6);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        const px = gameState.playerX * w;
+        const py = h - 95;
+
+        ctx.save();
+        ctx.translate(px, py);
+
+        const flameLen = 14 + Math.random() * 8;
+        ctx.fillStyle = "#f97316";
+        ctx.beginPath();
+        ctx.moveTo(-9, 20);
+        ctx.lineTo(0, 20 + flameLen);
+        ctx.lineTo(9, 20);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#6366f1";
+        ctx.beginPath();
+        ctx.moveTo(-22, 16);
+        ctx.lineTo(0, -6);
+        ctx.lineTo(22, 16);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 14, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(0, -5, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        for (const p of gameState.particles) {
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        }
+    }
+
+    function triggerQuizModal(qIndex) {
+        gameState.paused = true;
+        gameState.inQuiz = true;
+
+        const qData = quizQuestions[qIndex];
+        document.getElementById('quiz-badge').textContent = `Pos Tantangan ${qIndex + 1} / 10`;
+        document.getElementById('quiz-layer-tag').textContent = `Lapisan ${qData.layer}`;
+        document.getElementById('quiz-question-text').textContent = qData.question;
+
+        const feedbackBox = document.getElementById('quiz-feedback-box');
+        feedbackBox.classList.add('hidden');
+
+        const optionsList = document.getElementById('quiz-options-list');
+        optionsList.innerHTML = "";
+
+        qData.options.forEach((optText, idx) => {
+            const btn = document.createElement('button');
+            btn.className = "quiz-opt-btn w-full text-left p-2.5 rounded-xl bg-slate-900/90 hover:bg-indigo-900/60 border border-slate-700 text-xs text-slate-100 leading-snug transition";
+            btn.textContent = optText;
+            btn.onclick = () => handleQuizAnswer(idx);
+            optionsList.appendChild(btn);
+        });
+
+        document.getElementById('quiz-modal').classList.remove('hidden');
+        startQuizTimer();
+    }
+
+    function handleQuizAnswer(selectedIndex) {
+        const qIndex = gameState.nextQuizIndex;
+        const qData = quizQuestions[qIndex];
+        clearQuizTimer();
+        const isCorrect = (selectedIndex === qData.correctIndex);
+
+        const buttons = document.querySelectorAll('.quiz-opt-btn');
+        buttons.forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === qData.correctIndex) {
+                btn.className = "quiz-opt-btn w-full text-left p-2.5 rounded-xl bg-emerald-600/30 border-2 border-emerald-400 text-xs font-bold text-emerald-200 leading-snug";
+            } else if (idx === selectedIndex && !isCorrect) {
+                btn.className = "quiz-opt-btn w-full text-left p-2.5 rounded-xl bg-rose-600/30 border-2 border-rose-400 text-xs text-rose-200 leading-snug";
+            } else {
+                btn.className = "quiz-opt-btn w-full text-left p-2.5 rounded-xl bg-slate-900/50 border border-slate-800 text-xs text-slate-400 leading-snug";
+            }
+        });
+
+        const feedbackBox = document.getElementById('quiz-feedback-box');
+        const feedbackTitle = document.getElementById('quiz-feedback-title');
+
+        if (isCorrect) {
+            gameState.score += 50;
+            feedbackBox.className = "p-3 rounded-xl text-xs leading-relaxed bg-emerald-950/80 border border-emerald-400/50";
+            feedbackTitle.textContent = "✅ Jawaban Benar! (+50 Poin)";
+            feedbackTitle.className = "font-extrabold text-emerald-300";
+        } else {
+            feedbackBox.className = "p-3 rounded-xl text-xs leading-relaxed bg-rose-950/80 border border-rose-400/50";
+            feedbackTitle.textContent = selectedIndex === -1 ? "⏰ Waktu habis! (0 poin)" : "❌ Jawaban Belum Tepat!";
+            feedbackTitle.className = "font-extrabold text-rose-300";
+        }
+
+        feedbackBox.classList.remove('hidden');
+
+        gameState.nextQuizIndex += 1;
+        updateGameHUD();
+    }
+
+    function continueAfterQuiz() {
+        document.getElementById('quiz-modal').classList.add('hidden');
+        gameState.inQuiz = false;
+
+        if (gameState.nextQuizIndex >= quizQuestions.length) {
+            finishGame(true);
+            return;
+        }
+
+        gameState.paused = false;
+        lastTime = performance.now();
+        requestAnimationFrame(gameLoop);
+    }
+
+    function finishGame(completedAllLayers) {
+        gameState.running = false;
+        gameState.paused = true;
+
+        const arena = document.getElementById('game-arena-screen');
+        arena.classList.add('hidden');
+        arena.classList.remove('flex');
+
+        const finishScreen = document.getElementById('game-finish-screen');
+        finishScreen.classList.remove('hidden');
+
+        document.getElementById('final-score-val').textContent = `💎 ${gameState.score}`;
+        saveGameResult(completedAllLayers);
+
+        if (completedAllLayers) {
+            document.getElementById('finish-title').textContent = "Selamat! Misi Lintas Atmosfer Selesai!";
+            document.getElementById('finish-summary').textContent =
+                "Hebat sekali, penjelajah! Kamu telah berhasil menembus seluruh lapisan atmosfer Bumi bersama astronot NASA dan menuntaskan tantangan misi.";
+        } else {
+            document.getElementById('finish-title').textContent = "Energi Pesawat Habis Terkena Badai!";
+            document.getElementById('finish-summary').textContent =
+                "Badai petir di atmosfer cukup kuat, namun pencapaianmu sudah hebat! Kamu bisa mencoba terbang lagi untuk menembus kelima lapisan atmosfer.";
+        }
+    }
+
+    /* =========================================================================
+       7. INISIALISASI HALAMAN SAAT PERTAMA DIMUAT
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+        goToSlide(0);
+        selectLayer('troposfer');
+        selectWeatherElement('penyinaran');
+        setEnsoMode('normal');
+        setupGameControls();
+    });
+</script>
+
+<script>
+    /* ===== KONFIGURASI HASIL (opsional): tempel URL Google Apps Script agar skor semua siswa masuk 1 Google Sheet ===== */
+    const SHEET_URL = "";
+    const KEY_RES = 'jelajah_atmosfer_hasil', KEY_PLAYED = 'jelajah_atmosfer_sudah_main';
+    const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+    let record = JSON.parse(store.get(KEY_RES) || 'null');
+    function pushToSheet(){ if (SHEET_URL && record) fetch(SHEET_URL, {method:'POST', mode:'no-cors', body: JSON.stringify(record)}).catch(()=>{}); }
+    function persist(){ store.set(KEY_RES, JSON.stringify(record)); pushToSheet(); }
+    function applyPlayLock(){
+        const played = store.get(KEY_PLAYED) === '1' || (window.__played);
+        document.getElementById('game-name-box').classList.toggle('hidden', !!played);
+        document.getElementById('game-locked-msg').classList.toggle('hidden', !played);
+        if (record) { const n = document.getElementById('refl-name'); if (n && !n.value) n.value = record.nama || ''; }
+    }
+    function tryStartGame(){
+        const name = document.getElementById('player-name').value.trim();
+        if (!name) { document.getElementById('name-error').classList.remove('hidden'); return; }
+        if (store.get(KEY_PLAYED) === '1' || window.__played) { applyPlayLock(); return; }
+        window.__played = true; store.set(KEY_PLAYED, '1');
+        record = { nama: name, skor: 0, status: 'Belum selesai', waktu: new Date().toLocaleString('id-ID') };
+        persist(); applyPlayLock();
+        startAtmosphereGame();
+    }
+    function saveGameResult(done){
+        if (!record) return;
+        record.skor = gameState.score; record.status = done ? 'Selesai' : 'Energi habis'; record.waktu = new Date().toLocaleString('id-ID');
+        persist();
+        document.getElementById('saved-note').textContent = '✅ Skor tersimpan atas nama ' + record.nama + '.';
+    }
+    function submitReflection(){
+        const g = id => document.getElementById(id).value.trim();
+        const name = g('refl-name');
+        if (!name || !g('refl-learned')) { document.getElementById('refl-status').textContent = 'Isi nama dan jawaban nomor 1 terlebih dahulu.'; return; }
+        record = record || { nama: name, skor: '', status: 'Tidak bermain', waktu: new Date().toLocaleString('id-ID') };
+        Object.assign(record, { nama: name, dipelajari: g('refl-learned'), tingkat_paham: g('refl-level'), paling_menarik: g('refl-fav'), kesulitan: g('refl-hard'), kaitan_sehari_hari: g('refl-life'), saran: g('refl-advice') });
+        persist();
+        document.getElementById('refl-status').textContent = '✅ Terima kasih! Refleksimu sudah tersimpan.';
+    }
+    function downloadResultCSV(){
+        if (!record) { alert('Belum ada data untuk diunduh.'); return; }
+        const cols = ['nama','skor','status','waktu'];
+        const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const csv = '\uFEFF' + cols.join(',') + '\r\n' + cols.map(c => esc(record[c])).join(',');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+        a.download = 'skor_' + record.nama.replace(/\s+/g,'_') + '.csv';
+        document.body.appendChild(a); a.click(); a.remove();
+    }
+    /* ===== Timer 15 detik per soal ===== */
+    let quizTimerId = null;
+    function clearQuizTimer(){ if (quizTimerId) { clearInterval(quizTimerId); quizTimerId = null; } }
+    function startQuizTimer(){
+        clearQuizTimer();
+        let box = document.getElementById('quiz-timer');
+        if (!box) {
+            box = document.createElement('div'); box.id = 'quiz-timer'; box.className = 'text-xs font-bold text-amber-300 mb-2';
+            const q = document.getElementById('quiz-question-text'); q.parentNode.insertBefore(box, q);
+        }
+        let left = 15; box.textContent = '⏱️ Sisa waktu: 15 detik';
+        quizTimerId = setInterval(() => {
+            left--; box.textContent = '⏱️ Sisa waktu: ' + left + ' detik';
+            if (left <= 0) { clearQuizTimer(); handleQuizAnswer(-1); }
+        }, 1000);
+    }
+    window.addEventListener('DOMContentLoaded', applyPlayLock);
+</script>
+</body>
+</html>
